@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 | Elevating Digital Brands</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,125,400;0,125,700;0,125,900;1,125,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --accent-red: #e31e24;
+        }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Archivo', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Video Background - High Priority Fix */
+        .video-container {
+            position: fixed;
+            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0; /* Sent to back */
+            overflow: hidden;
+          
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+            display: block;
+        }
+
+        .v-overlay {
+            position: fixed;
+            inset: 0;
+            /* Lightened gradient to ensure video shines through */
+
+            z-index: 1; /* Above video, below content */
+            pointer-events: none;
+        }
+
+        /* Typography */
+        .hero-heading {
+            font-family: 'Anton', sans-serif;
+            line-height: 0.9;
+            text-transform: uppercase;
+            font-style: italic;
+            font-size: clamp(3.5rem, 12vw, 9rem);
+        }
+
+        .text-stroke {
+            -webkit-text-stroke: 1.5px white;
+            color: transparent;
+        }
+
+        .readable-body {
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            line-height: 1.5;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        .liquid-glass {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #main-content {
+            transition: opacity 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .fade-out { opacity: 0; }
+    </style>
+</head>
+<body>
+
+    <!-- PERSISTENT NAVBAR -->
+    <div id="nav-placeholder" class="fixed top-0 left-0 w-full z-50"></div>
+
+    <!-- REPAIRED VIDEO BACKGROUND -->
+     <div class="page-wrapper">
+    <div class="video-container">
+        <video autoplay loop muted playsinline class="video-bg">
+            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260325_094440_a3592600-bd1e-49e5-9bce-a73662061d83.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    <div class="v-overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="relative z-10 min-h-screen w-full flex flex-col pt-28">
+        <section class="flex-1 flex flex-col justify-end px-6 md:px-16 pb-16">
+            <div class="max-w-7xl w-full mx-auto grid lg:grid-cols-12 gap-12 items-end">
+                
+                <div class="lg:col-span-8 space-y-8">
+                    <h1 class="hero-heading">
+                        ELEVATING<br>DIGITAL <span class="text-stroke">BRANDS</span>
+                    </h1>
+                    
+                    <div class="border-l-4 border-red-600 pl-6 max-w-2xl">
+                        <p class="readable-body text-xl md:text-2xl text-gray-100">
+                            The digital visionaries at <span class="text-white">Biz499</span> are here to transform your online aspirations into a tangible reality.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-5 pt-4">
+                        <button onclick="loadPage('contact-us.html')" class="bg-white text-black px-10 py-4 rounded-full font-black uppercase text-sm tracking-widest hover:bg-gray-200 transition-all">
+                            Start a Chat
+                        </button>
+                        <button onclick="loadPage('services.html')" class="bg-transparent border-2 border-white/40 text-white px-10 py-4 rounded-full font-black uppercase text-sm tracking-widest hover:bg-white hover:text-black transition-all">
+                            Explore Now
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 flex lg:justify-end">
+                    <div class="liquid-glass p-8 rounded-2xl w-full max-w-[320px]">
+                        <p class="text-xs uppercase tracking-[0.4em] text-gray-400 mb-3">Our Philosophy</p>
+                        <h2 class="font-black italic text-2xl md:text-3xl uppercase leading-tight" style="font-family: 'Anton', sans-serif;">
+                            Your Problem.<br>Our Solutions.
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <script>
+        // Load Navbar and Setup SPA
+        fetch('navbar.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('nav-placeholder').innerHTML = data;
+                document.addEventListener('click', e => {
+                    const a = e.target.closest('a');
+                    if (a && a.getAttribute('href') && a.getAttribute('href').endsWith('.html')) {
+                        e.preventDefault();
+                        loadPage(a.getAttribute('href'));
+                    }
+                });
+            });
+
+        function loadPage(url) {
+            const main = document.getElementById('main-content');
+            main.classList.add('fade-out');
+            setTimeout(() => {
+                fetch(url)
+                    .then(res => res.text())
+                    .then(html => {
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(html, 'text/html');
+                        const newContent = doc.querySelector('.page-wrapper') || 
+                                           doc.querySelector('.content-wrapper') || 
+                                           doc.querySelector('.main-container') ||
+                                           doc.body;
+                        main.innerHTML = newContent.innerHTML;
+                        main.classList.remove('fade-out');
+                        window.scrollTo(0, 0);
+                    })
+                    .catch(err => {
+                        console.error(err);
+                        main.classList.remove('fade-out');
+                    });
+            }, 300);
+        }
+    </script>
+</body>
+</html>

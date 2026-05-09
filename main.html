@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 | Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,125,400;0,125,700;0,125,900;1,125,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Archivo', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Persistent Video Background */
+        .video-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            background: #000;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.8) 100%);
+            z-index: -5;
+            pointer-events: none;
+        }
+
+        /* Content Transitions */
+        #page-content {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-out;
+        }
+
+        .fade-out {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Permanent Navigation -->
+    <div id="nav-placeholder" class="fixed top-0 left-0 w-full z-50"></div>
+
+    <!-- 2. Fixed Background Elements -->
+    <div class="video-wrapper">
+        <video autoplay loop muted playsinline>
+            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260325_094440_a3592600-bd1e-49e5-9bce-a73662061d83.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay"></div>
+
+    <!-- 3. Dynamic Content Container -->
+    <main id="page-content" class="relative z-10 pt-28">
+        <!-- The initial Hero Content will load here via the script below -->
+    </main>
+
+    <script>
+        // Configuration: Define your pages in order
+        const routes = {
+            'home': 'hero.html', // Create a small file with just the hero text/buttons
+            'about': 'about-us.html',
+            'services': 'services.html',
+            'contact': 'contact-us.html'
+        };
+
+        // Function to fetch and inject pages
+        async function navigate(pageKey) {
+            const container = document.getElementById('page-content');
+            const url = routes[pageKey];
+            
+            if (!url) return;
+
+            // Start fade out animation
+            container.classList.add('fade-out');
+
+            try {
+                const response = await fetch(url);
+                const html = await response.text();
+                
+                // Parse the fetched HTML to extract the relevant inner content
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                
+                // Try to find the inner wrapper to avoid nested <html> or <body> tags
+                const newContent = doc.querySelector('.page-wrapper') || 
+                                   doc.querySelector('.content-wrapper') || 
+                                   doc.querySelector('.main-container') ||
+                                   doc.body;
+
+                setTimeout(() => {
+                    container.innerHTML = newContent.innerHTML;
+                    container.classList.remove('fade-out');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 300);
+
+            } catch (error) {
+                console.error("Navigation failed:", error);
+                container.classList.remove('fade-out');
+            }
+        }
+
+        // Load Navbar and setup event listeners
+        fetch('navbar.html')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById('nav-placeholder').innerHTML = data;
+                
+                // Hijack all clicks on navbar links
+                document.addEventListener('click', e => {
+                    const link = e.target.closest('a');
+                    if (link) {
+                        const href = link.getAttribute('href');
+                        
+                        // Check if the link matches one of our defined pages
+                        if (href === 'about-us.html') { e.preventDefault(); navigate('about'); }
+                        else if (href === 'services.html') { e.preventDefault(); navigate('services'); }
+                        else if (href === 'contact-us.html') { e.preventDefault(); navigate('contact'); }
+                        else if (link.classList.contains('nav-logo')) { e.preventDefault(); location.reload(); }
+                    }
+                });
+            });
+
+        // Load the initial hero content on startup
+        window.addEventListener('DOMContentLoaded', () => navigate('home'));
+    </script>
+</body>
+</html>

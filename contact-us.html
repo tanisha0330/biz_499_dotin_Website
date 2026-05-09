@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - Contact Us</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,125,900;1,125,900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-black: #000000;
+            --accent-red: #e31e24;
+            --pure-white: #ffffff;
+        }
+
+        /* Prevent scrolling and center content */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden; 
+            background-color: var(--bg-black);
+            color: var(--pure-white);
+            font-family: 'Archivo', sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Main Contact Section */
+        .content-wrapper {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .main-container {
+            width: 90%;
+            max-width: 900px;
+            border: 1px solid #555;
+            padding: 40px 60px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-family: 'Archivo', sans-serif;
+            font-size: clamp(40px, 8vw, 70px);
+            text-align: center;
+            margin: 0 0 40px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 30px;
+        }
+
+        .label-box {
+            background-color: var(--pure-white);
+            color: var(--bg-black);
+            font-family: 'Anton', sans-serif;
+            width: 170px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 50px;
+            font-size: 20px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .input-field {
+            flex-grow: 1;
+            background-color: var(--accent-red);
+            border: none;
+            height: 48px;
+            border-radius: 50px;
+            padding: 0 20px;
+            font-family: 'Anton', sans-serif;
+            color: black;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .done-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .btn-done {
+            background-color: var(--pure-white);
+            color: var(--bg-black);
+            font-family: 'Anton', sans-serif;
+            width: 170px;
+            padding: 12px;
+            text-align: center;
+            border-radius: 50px;
+            font-size: 22px;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .btn-done:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row { flex-direction: column; gap: 8px; align-items: flex-start; }
+            .label-box, .input-field, .btn-done { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Placeholder for the external navbar -->
+    <div id="nav-placeholder"></div>
+
+    <div class="content-wrapper">
+        <div class="main-container">
+            <h1>Contact Us</h1>
+
+            <form id="contactForm">
+                <div class="form-row">
+                    <div class="label-box">Name</div>
+                    <input type="text" class="input-field" name="name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-box">Email</div>
+                    <input type="email" class="input-field" name="email" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="label-box">Contact</div>
+                    <input type="tel" class="input-field" name="contact">
+                </div>
+
+                <div class="form-row">
+                    <div class="label-box">Message</div>
+                    <input type="text" class="input-field" name="message">
+                </div>
+
+                <div class="done-container">
+                    <button type="submit" class="btn-done">DONE</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 1. Fetch and inject the Navbar
+        fetch('navbar.html')
+            .then(res => {
+                if (!res.ok) throw new Error("Navbar not found. Ensure you are using a local server.");
+                return res.text();
+            })
+            .then(data => {
+                document.getElementById('nav-placeholder').innerHTML = data;
+            })
+            .catch(err => console.error(err));
+
+        // 2. Handle Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            console.log('Form Submitted:', data);
+            alert('Thank you! Your message has been sent.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
