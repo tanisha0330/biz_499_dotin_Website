@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - E-Commerce Website</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="navbar.css">
+
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --bg-color: #050505;
+            --box-bg: #000000;
+            --text-white: #ffffff;
+            --light-grey: #f4f4f4;
+            --woo-purple: #96588a; /* Approx WooCommerce purple */
+            --shop-green: #95bf47; /* Approx Shopify green */
+            --custom-blue: #007bff; /* Generic blue for custom */
+            
+            /* Fonts as specified */
+            --font-archivo: 'Archivo', sans-serif;
+            --font-anton: 'Anton', sans-serif;
+            --font-seasons: 'The Seasons', 'Playfair Display', serif;
+            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            overflow-x: hidden;
+        }
+
+        /* Main Content Wrapper */
+        .content-wrapper {
+            margin: 20px 40px;
+            border: 1px solid var(--text-white);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Generic View Styles */
+        .view-section {
+            padding: 80px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+
+        .text-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .text-content-right {
+            padding-right: 0;
+            padding-left: 40px;
+            text-align: right;
+        }
+
+        .image-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-heading {
+            font-family: var(--font-seasons);
+            font-size: 4.5rem;
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .section-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+        }
+
+        /* --- View 1: E-Commerce Website Header --- */
+        .view-1 {
+            flex-direction: column;
+            text-align: center;
+            padding: 60px 40px;
+            min-height: auto;
+        }
+
+        .main-heading {
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            transform: scaleX(1.1);
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .sub-heading {
+            font-family: var(--font-seasons);
+            font-size: 3rem;
+            font-weight: normal;
+            margin-bottom: 60px;
+        }
+
+        .platform-cards {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .platform-card {
+            flex: 1;
+            text-align: center;
+        }
+
+        .circle-icon {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background-color: var(--light-grey);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 4px solid;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Placeholder styles for logos since we don't have the exact image assets */
+        .woo-circle { border-color: var(--woo-purple); }
+        .woo-circle::after { content: 'Woo\A COMMERCE'; white-space: pre; font-family: var(--font-archivo); font-weight: 900; font-size: 1.5rem; color: #333; line-height: 1.1; }
+        
+        .shop-circle { border-color: var(--shop-green); }
+        .shop-circle::after { content: 'S'; font-family: var(--font-archivo); font-weight: 900; font-size: 5rem; color: var(--shop-green); }
+        
+        .custom-circle { border-color: var(--custom-blue); }
+        .custom-circle i { font-size: 4rem; color: #333; }
+
+        .platform-card p {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* --- View 2: Custom Ecommerce --- */
+        .view-2 .image-content {
+            /* Styling to represent the illustration */
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23e21e26"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555; /* Placeholder indicator */
+            border-radius: 10px;
+        }
+
+        /* --- View 3: Affordable Solutions (Right Aligned Text) --- */
+        .view-3 {
+            flex-direction: row-reverse;
+        }
+        
+        .view-3 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23f37021"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+        /* --- View 4: Choose the Right Platform --- */
+        .view-4 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23cccccc"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+        /* --- View 5: Unlock Potential (Right Aligned Text) --- */
+        .view-5 {
+            flex-direction: row-reverse;
+        }
+        
+        .view-5 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23007bff"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+        /* --- View 6: Grow Your Business --- */
+        .view-6 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23ff9999"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="content-wrapper">
+        
+        <section class="view-1">
+            <h1 class="main-heading">E-COMMERCE WEBSITE</h1>
+            <p class="intro-text">
+                Unlock unparalleled sales potential with Biz499's expertly crafted eCommerce websites. Our designs blend functionality with aesthetic appeal, ensuring a seamless shopping experience for your customers. Elevate your online presence and maximize sales with our best-in-class eCommerce solutions.
+            </p>
+            
+            <h2 class="sub-heading">What We Offer with a Website ?</h2>
+            
+            <div class="platform-cards">
+                <div class="platform-card">
+                    <div class="circle-icon woo-circle"></div>
+                    <p>Perfect for small and medium-sized businesses, WooCommerce offers a flexible and cost-effective eCommerce solution with easy product management and quick website setup.</p>
+                </div>
+                <div class="platform-card">
+                    <div class="circle-icon shop-circle"></div>
+                    <p>Need a fast, secure, and hassle-free online store? Shopify is ideal for businesses looking for a powerful eCommerce platform with smooth performance and quick deployment.</p>
+                </div>
+                <div class="platform-card">
+                    <div class="circle-icon custom-circle">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <p>Looking for complete scalability, advanced features, and long-term growth? Our custom-built eCommerce websites are designed around your business goals with dedicated SEO, security, and marketing strategies.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="view-section view-2">
+            <div class="text-content">
+                <h2 class="section-heading">Custom Ecommerce Website<br>Development</h2>
+                <p class="section-text">
+                    We build custom eCommerce websites designed around your business goals, helping you create a seamless shopping experience that increases sales and strengthens your brand online.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-3">
+            <div class="text-content text-content-right">
+                <h2 class="section-heading">Affordable Ecommerce<br>Solutions</h2>
+                <p class="section-text" style="margin-left: auto;">
+                    Get high-quality eCommerce development at competitive pricing. Our solutions are built to deliver maximum value without compromising on performance, design, or user experience.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-4">
+            <div class="text-content">
+                <h2 class="section-heading">Choose the Right Ecommerce<br>Platform</h2>
+                <p class="section-text">
+                    Whether it's WooCommerce, Shopify, Magento, or a fully custom solution, our experts help you choose the perfect platform for scalability, security, and long-term growth.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-5">
+            <div class="text-content text-content-right">
+                <h2 class="section-heading">Unlock Your Ecommerce<br>Potential</h2>
+                <p class="section-text" style="margin-left: auto;">
+                    We create fast, user-friendly, and conversion-focused online stores that improve customer experience, boost engagement, and drive more revenue.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-6">
+            <div class="text-content">
+                <h2 class="section-heading">Grow Your Online Business</h2>
+                <p class="section-text">
+                    From strategy and design to development and ongoing support, we provide end-to-end eCommerce solutions that help your business scale and succeed online.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+    </main>
+
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading the navbar:', error));
+    </script>
+</body>
+</html>

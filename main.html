@@ -1,144 +1,203 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biz499 | Official</title>
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,125,400;0,125,700;0,125,900;1,125,900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            background-color: #000;
-            color: #fff;
-            font-family: 'Archivo', sans-serif;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+    <link rel="stylesheet" href="navbar.css?v=2">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
 
-        /* Persistent Video Background */
-        .video-wrapper {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -10;
-            background: #000;
-        }
+     <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
 
-        .video-wrapper video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .video-overlay {
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.8) 100%);
-            z-index: -5;
-            pointer-events: none;
-        }
-
-        /* Content Transitions */
-        #page-content {
-            transition: opacity 0.3s ease-in-out, transform 0.3s ease-out;
-        }
-
-        .fade-out {
-            opacity: 0;
-            transform: translateY(10px);
-        }
-    </style>
+    
 </head>
 <body>
+    <div id="navbar-placeholder" style="position: sticky; top: 0; z-index: 1000; width: 100%;"></div>
+    <div id="navbar-placeholder" style="position: sticky; top: 0; z-index: 1000; width: 100%;"></div>
 
-    <!-- 1. Permanent Navigation -->
-    <div id="nav-placeholder" class="fixed top-0 left-0 w-full z-50"></div>
+    <!-- 1. Permanent Navigation (Inlined to prevent fetch blocks) -->
+    
 
-    <!-- 2. Fixed Background Elements -->
-    <div class="video-wrapper">
-        <video autoplay loop muted playsinline>
+    <!-- 3. MAIN CONTENT: All sections consolidated into one scrolling stack -->
+    <div class="relative z-10 w-full">
+        
+        <!-- SECTION 1: HERO -->
+        <main id="home" class="panel relative h-screen w-full flex flex-col items-center justify-center overflow-hidden">
+    <div class="video-container">
+        <video autoplay loop muted playsinline class="video-bg">
             <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260325_094440_a3592600-bd1e-49e5-9bce-a73662061d83.mp4" type="video/mp4">
         </video>
     </div>
-    <div class="video-overlay"></div>
+    <div class="v-overlay"></div>
 
-    <!-- 3. Dynamic Content Container -->
-    <main id="page-content" class="relative z-10 pt-28">
-        <!-- The initial Hero Content will load here via the script below -->
-    </main>
-
-    <script>
-        // Configuration: Define your pages in order
-        const routes = {
-            'home': 'hero.html', // Create a small file with just the hero text/buttons
-            'about': 'about-us.html',
-            'services': 'services.html',
-            'contact': 'contact-us.html'
-        };
-
-        // Function to fetch and inject pages
-        async function navigate(pageKey) {
-            const container = document.getElementById('page-content');
-            const url = routes[pageKey];
+    <section class="relative z-10 w-full flex flex-col items-center px-6">
+        <div class="text-center">
+            <h1 class="hero-heading">
+                ELEVATING DIGITAL<br>
+                <span class="text-stroke">BRANDS</span>
+            </h1>
             
-            if (!url) return;
+            <div class="flex flex-wrap justify-center gap-5 mt-10">
+                <button onclick="scrollToSection('contact')" class="bg-white text-black px-10 py-4 rounded-full font-black uppercase text-sm tracking-widest hover:bg-gray-200 transition-all">
+                    Start a Chat
+                </button>
+                <button onclick="scrollToSection('services')" class="bg-transparent border-2 border-white/40 text-white px-10 py-4 rounded-full font-black uppercase text-sm tracking-widest hover:bg-white hover:text-black transition-all">
+                    Explore Now
+                </button>
+            </div>
+        </div>
+    </section>
 
-            // Start fade out animation
-            container.classList.add('fade-out');
+    <div class="absolute bottom-12 left-6 md:left-16 z-20 max-w-sm">
+         <p class="hero-desc-bottom">
+            The digital visionaries at <span class="text-white font-bold">Biz499</span> are here to transform your online aspirations into a tangible reality.
+         </p>
+    </div>
+</main>
 
-            try {
-                const response = await fetch(url);
-                const html = await response.text();
+
+<!-- SECTION 1: ABOUT US -->
+<section id="about" class="panel gsap-section flex items-center justify-center h-screen px-16 bg-black overflow-hidden">
+    <div class="flex items-center gap-20 max-w-6xl w-full">
+        
+        <!-- Left Side: Square Image Container with Shadow -->
+        <div class="w-2/5 flex-shrink-0">
+            <div class="section-image-container aspect-square rounded-xl overflow-hidden shadow-depth">
+                <img src="components/about_us..jpg" alt="About Biz499" class="w-full h-full object-cover">
+            </div>
+        </div>
+
+        <!-- Right Side: Left-aligned Content -->
+        <div class="w-3/5 flex flex-col items-start text-left">
+            <h1 class="about-main-heading-new">ABOUT <br> US</h1>
+            
+            <div class="mt-10 max-w-lg">
+                <p class="about-description-new">
+                    Biz499 is a dynamic marketing agency based in Surat, founded by an IIT alumnus. We specialize in a variety of creative services, including website development, graphic design, and innovative marketing campaigns.
+                </p>
+                <p class="about-description-new mt-6">
+                    Our team combines technical expertise with creative flair to deliver customized solutions that elevate your brand's digital presence. Partner with us for impactful results.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SECTION 2: SERVICES -->
+<section id="services" class="panel gsap-section flex items-center justify-center h-screen bg-black relative overflow-hidden">
+    <div class="services-content-wrapper flex items-center gap-24 max-w-7xl w-full px-16">
+        
+        <!-- Left Side: Interactive Titles -->
+        <div class="w-1/2 flex flex-col items-start">
+            <h1 class="about-main-heading-new mb-5">SERVICES</h1>
+            <div class="services-list flex flex-col gap-6">
+                <h2 class="service-item active" data-index="0">Designing</h2>
+                <h2 class="service-item" data-index="1">Web Development</h2>
+                <h2 class="service-item" data-index="2">Digital Marketing</h2>
+            </div>
+        </div>
+
+        <!-- Right Side: The Animated Square Image -->
+        <div class="w-1/2 flex justify-center">
+            <div class="services-image-stack relative w-[450px] h-[450px]">
+                <!-- Note: Ensure image paths are correct -->
+                <img src="components/about_us..jpg" class="service-animated-img active" id="img-0">
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" class="service-animated-img" id="img-1">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f" class="service-animated-img" id="img-2">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+<section id="contact" class="panel gsap-section flex items-center justify-center h-screen bg-transparent relative">
+    <div class="flex items-center gap-20 max-w-7xl w-full px-16">
+        
+        <div class="w-2/5">
+            <div class="contact-info-card shadow-depth p-12 rounded-xl border border-gray-800 bg-[#0a0a0a]">
+                <h3 class="text-red-600 font-bold uppercase tracking-widest mb-8">Get in Touch</h3>
                 
-                // Parse the fetched HTML to extract the relevant inner content
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
-                
-                // Try to find the inner wrapper to avoid nested <html> or <body> tags
-                const newContent = doc.querySelector('.page-wrapper') || 
-                                   doc.querySelector('.content-wrapper') || 
-                                   doc.querySelector('.main-container') ||
-                                   doc.body;
+                <div class="space-y-10">
+                    <div class="info-item">
+                        <span class="block text-gray-500 text-xs font-black uppercase mb-2" , style="font-family: 'Poppins', sans-serif;">Address</span>
+                        <p class="text-white text-lg leading-relaxed" style="font-family: 'Poppins', sans-serif;">
+                            Surat, Gujarat, India <br> 
+                            Founded by IIT Alumnus
+                        </p>
+                    </div>
 
-                setTimeout(() => {
-                    container.innerHTML = newContent.innerHTML;
-                    container.classList.remove('fade-out');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }, 300);
+                    <div class="info-item">
+                        <span class="block text-gray-500 text-xs font-black uppercase mb-2
+                        " style="font-family: 'Poppins', sans-serif;">Email</span>
+                        <p class="text-white text-lg font-bold">work@biz499.com</p>
+                    </div>
 
-            } catch (error) {
-                console.error("Navigation failed:", error);
-                container.classList.remove('fade-out');
-            }
-        }
+                    <div class="info-item">
+                        <span class="block text-gray-500 text-xs font-black uppercase mb-2" style="font-family: 'Poppins', sans-serif;">Phone</span>
+                        <p class="text-white text-lg font-bold">+91 999 999 9999</p>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        // Load Navbar and setup event listeners
-        fetch('navbar.html')
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById('nav-placeholder').innerHTML = data;
-                
-                // Hijack all clicks on navbar links
-                document.addEventListener('click', e => {
-                    const link = e.target.closest('a');
-                    if (link) {
-                        const href = link.getAttribute('href');
-                        
-                        // Check if the link matches one of our defined pages
-                        if (href === 'about-us.html') { e.preventDefault(); navigate('about'); }
-                        else if (href === 'services.html') { e.preventDefault(); navigate('services'); }
-                        else if (href === 'contact-us.html') { e.preventDefault(); navigate('contact'); }
-                        else if (link.classList.contains('nav-logo')) { e.preventDefault(); location.reload(); }
-                    }
-                });
-            });
+        <div class="w-3/5 flex flex-col items-start">
+            <h1 class="about-main-heading-new mb-10">CONTACT <br> US</h1>
+            
+            <form id="contactForm" class="w-full space-y-6">
+                <div class="relative w-full border-b border-gray-700 focus-within:border-red-600 transition-colors">
+                    <label class="text-[10px] text-gray-500 font-black uppercase">Name</label>
+                    <input type="text" placeholder="YOUR NAME" class="w-full bg-transparent py-3 text-white outline-none placeholder:text-gray-800 font-bold">
+                </div>
 
-        // Load the initial hero content on startup
-        window.addEventListener('DOMContentLoaded', () => navigate('home'));
-    </script>
+                <div class="relative w-full border-b border-gray-700 focus-within:border-red-600 transition-colors">
+                    <label class="text-[10px] text-gray-500 font-black uppercase">Email</label>
+                    <input type="email" placeholder="YOUR@EMAIL.COM" class="w-full bg-transparent py-3 text-white outline-none placeholder:text-gray-800 font-bold">
+                </div>
+
+                <div class="relative w-full border-b border-gray-700 focus-within:border-red-600 transition-colors">
+                    <label class="text-[10px] text-gray-500 font-black uppercase">Message</label>
+                    <textarea placeholder="HOW CAN WE HELP?" class="w-full bg-transparent py-3 text-white outline-none placeholder:text-gray-800 font-bold h-24 resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn mt-6">
+                    SEND MESSAGE
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+
+
+    <!-- External JS -->
+    <script src="script.js"></script>
 </body>
 </html>
+
+

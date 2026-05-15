@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - Website Development</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="navbar.css?v=2">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --box-bg: #000000;
+            --red-accent: #e21e26;
+            --text-white: #ffffff;
+            --text-grey: rgba(60, 60, 60, 0.9);
+            --font-archivo: 'Archivo', sans-serif;
+            --font-anton: 'Anton', sans-serif;
+            --font-seasons: 'The Seasons', 'Playfair Display', serif;
+            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            overflow-x: hidden;
+        }
+
+        /* Main Content Wrapper */
+        .content-wrapper {
+            margin: 20px 40px;
+            border: 1px solid var(--text-white);
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 100px;
+        }
+
+        /* --- View 1: Hero Text --- */
+        .view-1 {
+            padding: 60px 50px 20px;
+        }
+
+        .hero-title {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            font-weight: normal;
+            font-style: italic;
+            font-color: var(--text-grey);
+            line-height: 1.3;
+            margin-bottom: 40px;
+            max-width: 900px;
+        }
+
+        .hero-title .archivo-bold {
+            font-family: var(--font-archivo);
+            font-weight: normal;
+            text-transform: uppercase;
+        }
+
+        .hero-title .seasons-bold {
+            font-family: var(--font-archivo);
+            font-weight: bold;
+        }
+
+        .hero-title .red-text {
+            color: var(--red-accent);
+        }
+
+        .hero-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 950px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* --- View 2: For You We Can Boxes --- */
+        .view-2 {
+            padding: 20px 50px 60px;
+            text-align: center;
+        }
+
+        .for-you-heading {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            font-style: italic;
+            margin-bottom: 50px;
+        }
+
+        .connected-boxes-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+        }
+
+        .connecting-line {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            right: 5%;
+            height: 2px;
+            background-color: var(--text-white);
+            z-index: 1;
+        }
+
+        .red-box {
+            background-color: var(--red-accent);
+            padding: 15px 30px;
+            font-family: var(--font-canva);
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 2;
+            text-align: center;
+            width: 22%;
+        }
+
+        /* --- View 3: A Website Partner --- */
+        .view-3 {
+            padding: 40px 50px;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .partner-heading {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            font-weight: normal;
+            margin-bottom: 30px;
+        }
+
+        .partner-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .partner-text .red-highlight {
+            color: var(--red-accent);
+        }
+
+        .partner-text .italic-focus {
+            font-style: italic;
+        }
+
+        /* --- View 4: Timeline --- */
+        .view-4 {
+            padding: 80px 100px;
+        }
+
+        .timeline-heading {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            font-weight: normal;
+        }
+
+        .timeline {
+            position: relative;
+            margin-left: 50px;
+            padding-left: 60px;
+            border-left: 2px dotted var(--text-white);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -80px;
+            top: 0;
+            width: 35px;
+            height: 35px;
+            background-color: var(--text-white);
+            border-radius: 50%;
+        }
+
+        .timeline-item h3 {
+            font-family: var(--font-seasons);
+            font-size: 1.8rem;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .timeline-item p {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.85);
+            max-width: 800px;
+        }
+
+        /* --- View 5: Zig-zag Circles --- */
+        .view-5 {
+            position: relative;
+            padding: 150px 50px;
+            height: 500px;
+        }
+
+        .zigzag-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .circles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .big-circle {
+            background-color: var(--red-accent);
+            border-radius: 50%;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            font-family: var(--font-canva);
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .circle-down { transform: translateY(80px); }
+        .circle-up { transform: translateY(-80px); }
+
+        /* --- View 6: Why Choose Us (Red Pills) --- */
+        .view-6 {
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .why-choose-heading {
+            font-family: var(--font-seasons);
+            font-size: 4rem;
+            font-weight: normal;
+            margin-bottom: 60px;
+        }
+
+        .pills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto 30px;
+        }
+
+        .red-pill {
+            background-color: var(--red-accent);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 20px 30px;
+            border-radius: 50px;
+        }
+
+        .centered-pill {
+            max-width: 435px;
+            margin: 0 auto;
+        }
+
+        /* --- View 7: CTA (White Pills) --- */
+        .view-7 {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .cta-heading {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            font-weight: normal;
+            margin-bottom: 50px;
+        }
+
+        .cta-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .white-btn-pill {
+            background-color: var(--text-white);
+            color: var(--box-bg);
+            font-family: var(--font-anton);
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            width: 300px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="content-wrapper">
+        <section class="view-1">
+            <h1 class="hero-title">
+                Ever wondered why some businesses <span class="archivo-bold">GROW</span> <span class="red-text">faster</span><br>
+                than <span class="seasons-bold">OTHERS</span> online?
+            </h1>
+            <p class="hero-text">
+                Your customers are already searching for services like yours every day. A professional website helps you build trust, attract more leads, showcase your brand, and convert visitors into paying customers. With the right website and digit
+            </p>
+            <p class="hero-text">
+                At Biz499, we create modern, high-converting websites that help your business stand out online. From stunning designs and smooth user experience to strategic layouts focused on leads and sales, we build websites that leave a lasting impression. Based in Surat and serving clients worldwide, we help brands turn visitors into loyal customers with powerful digital experiences.
+            </p>
+        </section>
+
+        <section class="view-2">
+            <h2 class="for-you-heading">for YOU we CAN :</h2>
+            <div class="connected-boxes-wrapper">
+                <div class="connecting-line"></div>
+                <div class="red-box">Showcase<br>Your Offer</div>
+                <div class="red-box">Great UI<br>experience</div>
+                <div class="red-box">Mobile<br>Compatibility</div>
+                <div class="red-box">Global Reach<br>using SEO</div>
+            </div>
+        </section>
+
+        <section class="view-3">
+            <h2 class="partner-heading">A website partner that grows with your business</h2>
+            <p class="partner-text">
+                From <span class="red-highlight">idea to launch</span> and even ongoing <span class="red-highlight">maintenance !</span> Biz499 delivers complete website development solutions tailored for growth. With experience across hundreds of successful projects, <span class="red-highlight">we build fast</span>, modern, and <span class="red-highlight">user-friendly</span> websites designed to help your <span class="red-highlight">business scale</span> online.<br>
+                Our focus is simple: <span class="italic-focus">create powerful digital experiences that drive results and keep your brand ahead of the competition.</span>
+            </p>
+        </section>
+
+        <section class="view-4">
+            <h2 class="timeline-heading">How we will be proceeding with<br>your Step of Growth ?</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Website Planning & Strategy</h3>
+                    <p>Every successful website starts with a strong strategy. We understand your business, audience, goals, and user journey to create a website structure designed for maximum engagement and conversions.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Website Design</h3>
+                    <p>We create modern, visually appealing designs that not only look professional but also build trust and keep visitors engaged with your brand.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Content Development</h3>
+                    <p>Clear, compelling, and conversion-focused content that communicates your value and encourages users to take action.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Website Development & Testing</h3>
+                    <p>Our developers turn ideas into high-performing, responsive websites optimized for speed, user experience, and flawless functionality across all devices.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Hosting & Domain Management</h3>
+                    <p>Reliable hosting and smooth domain management to keep your website secure, fast, and accessible 24/7.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Website Maintenance & Updates</h3>
+                    <p>We keep your website updated, secure, and running smoothly so your business stays ahead without any downtime or hassle.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="view-5">
+            <svg class="zigzag-svg">
+                <line x1="20%" y1="65%" x2="40%" y2="35%" stroke="white" stroke-width="2" stroke-dasharray="8,8" />
+                <line x1="40%" y1="35%" x2="60%" y2="65%" stroke="white" stroke-width="2" stroke-dasharray="8,8" />
+                <line x1="60%" y1="65%" x2="80%" y2="35%" stroke="white" stroke-width="2" stroke-dasharray="8,8" />
+            </svg>
+            <div class="circles-container">
+                <div class="big-circle circle-down">Mobile Responsive<br>Web Design</div>
+                <div class="big-circle circle-up">User Friendly<br>Navigation</div>
+                <div class="big-circle circle-down">Lightning Fast<br>Website</div>
+                <div class="big-circle circle-up">Rank Higher with<br>SEO Expert</div>
+            </div>
+        </section>
+
+        <section class="view-6">
+            <h2 class="why-choose-heading">Why Choose Us ?</h2>
+            <div class="pills-grid">
+                <div class="red-pill">Experience & Expertise</div>
+                <div class="red-pill">Development Across All Platforms</div>
+                <div class="red-pill">Your Complete Digital Partner</div>
+                <div class="red-pill">Customized Business Solutions</div>
+            </div>
+            <div class="red-pill centered-pill">Affordable & Result-Driven</div>
+        </section>
+
+        <section class="view-7">
+            <h2 class="cta-heading">Have a unique website concept?</h2>
+            <div class="cta-stack">
+                <button class="white-btn-pill">CALL US NOW !</button>
+                <button class="white-btn-pill">WHATSAPP</button>
+                <button class="white-btn-pill">SEND ENQUIRY</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading the navbar:', error));
+    </script>
+</body>
+</html>

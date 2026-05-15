@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - Digital Marketing</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="navbar.css">
+
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --bg-color: #050505;
+            --box-bg: #000000;
+            --text-white: #ffffff;
+            --red-accent: #e21e26;
+            
+            /* Social Colors from screenshot */
+            --google-blue: #1a73e8;
+            --fb-blue: #1877f2;
+            --insta-dark: #222222;
+            
+            /* Fonts as specified */
+            --font-archivo: 'Archivo', sans-serif;
+            --font-anton: 'Anton', sans-serif;
+            --font-seasons: 'The Seasons', 'Playfair Display', serif;
+            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            overflow-x: hidden;
+        }
+
+        /* Main Content Wrapper */
+        .content-wrapper {
+            margin: 20px 40px;
+            border: 1px solid var(--text-white);
+            display: flex;
+            flex-direction: column;
+            padding: 60px 40px 80px;
+        }
+
+        /* --- View 1: Header & Platforms --- */
+        .view-1 {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-heading {
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 6.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            transform: scaleX(1.15); /* Stretch horizontally to match design */
+            display: inline-block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+        }
+
+        .platforms-heading {
+            font-family: var(--font-seasons);
+            font-size: 3rem;
+            font-weight: normal;
+            margin-bottom: 40px;
+        }
+
+        .platforms-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .platform-card {
+            background-color:transparent;
+            width: 250px;
+            height: 250px;
+            border-radius: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border : 1px solid var(--text-white);
+        }
+
+        .platform-card i {
+            font-size: 7rem;
+            margin-bottom: 20px;
+        }
+
+        /* Specific icon colors to match the screenshot */
+        .fa-google { color: var(--google-blue); }
+        .fa-facebook { color: var(--fb-blue); background-color: white; border-radius: 50%; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center; font-size: 6.5rem !important; margin-bottom: 25px !important; }
+        .fa-instagram { color: var(--insta-dark); }
+
+        .platform-card span {
+            font-family: var(--font-canva);
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--text-white);
+        }
+
+        .advantages-title {
+            font-family: var(--font-seasons);
+            font-size: 4rem;
+            font-weight: normal;
+            text-align: left;
+            width: 100%;
+            margin-bottom: 40px;
+            padding-left: 20px;
+        }
+
+        /* --- View 2: Advantages Grid --- */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .advantage-box {
+            border: 1px solid var(--text-white);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .advantage-box h3 {
+            font-family: var(--font-seasons);
+            font-size: 2.2rem;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .advantage-box p {
+            font-family: var(--font-canva);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="content-wrapper">
+        
+        <section class="view-1">
+            <h1 class="main-heading">DIGITAL MARKETING</h1>
+            <p class="hero-subtitle">Grow your business online and boost your online revenue by digital marketing.</p>
+            
+            <h2 class="platforms-heading">Platforms We Advertise on</h2>
+            
+            <div class="platforms-container">
+                <div class="platform-card">
+                    <i class="fa-brands fa-google"></i>
+                    <span>Google</span>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Facebook</span>
+                </div>
+                <div class="platform-card">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+            </div>
+
+            <h2 class="advantages-title">Your Advantages with us :</h2>
+        </section>
+
+        <section class="view-2">
+            <div class="advantages-grid">
+                <div class="advantage-box">
+                    <h3>Cost-Effective<br>Marketing</h3>
+                    <p>Our team creates result-driven digital marketing campaigns tailored to your business goals — delivering maximum impact while staying budget-friendly.</p>
+                </div>
+                <div class="advantage-box">
+                    <h3>Targeted Reach</h3>
+                    <p>We help your brand reach the right audience by targeting specific demographics, interests, and customer behaviors to improve engagement and conversions.</p>
+                </div>
+                <div class="advantage-box">
+                    <h3>Brand Awareness</h3>
+                    <p>Build a strong online presence with strategies designed to increase visibility, strengthen brand identity, and keep your business ahead of competitors.</p>
+                </div>
+                
+                <div class="advantage-box">
+                    <h3>Retargeting Options</h3>
+                    <p>Reconnect with visitors who showed interest in your business and turn missed opportunities into valuable conversions through smart retargeting campaigns.</p>
+                </div>
+                <div class="advantage-box">
+                    <h3>Remarketing<br>Across Platforms</h3>
+                    <p>Reach your audience across multiple platforms including Google, Facebook, Instagram, and more with consistent and high-converting remarketing strategies.</p>
+                </div>
+                <div class="advantage-box">
+                    <h3>Continuous<br>Optimization</h3>
+                    <p>We continuously monitor, analyze, and optimize your campaigns to improve performance, maximize ROI, and ensure long-term business growth.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading the navbar:', error));
+    </script>
+</body>
+</html>

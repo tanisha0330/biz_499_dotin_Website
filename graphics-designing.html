@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - Graphics Designing</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="navbar.css">
+
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --bg-color: #050505;
+            --box-bg: #000000;
+            --text-white: #ffffff;
+            --whatsapp-green: #25D366;
+            --biz-red: #ea4335; /* Using a vibrant red for the secondary floater */
+            
+            /* Fonts as specified */
+            --font-archivo: 'Archivo', sans-serif;
+            --font-anton: 'Anton', sans-serif;
+            --font-seasons: 'The Seasons', 'Playfair Display', serif;
+            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            overflow-x: hidden;
+        }
+
+        /* Hero Image Container (Outside the main white border to match screenshot 1) */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 65vh;
+            background-color: #6c7074; /* Placeholder gray for the 3D Buddha background */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 0; /* Connects directly to the border below */
+        }
+
+        /* Simulated Buddha Image via a central dark shape */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 450px;
+            background-color: #1a2225;
+            border-radius: 150px 150px 50px 50px;
+            z-index: 1;
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 2;
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 8rem;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 0.9;
+            color: var(--text-white);
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .floating-buttons {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .float-btn {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .float-btn:hover {
+            transform: translateX(-5px);
+        }
+
+        .btn-whatsapp { background-color: var(--whatsapp-green); }
+        .btn-contact { background-color: var(--biz-red); }
+
+        /* Main Content Wrapper (Bordered area) */
+        .content-wrapper {
+            margin: 0 40px 40px;
+            border: 1px solid var(--text-white);
+            border-top: none; /* Merges with the hero section */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- View 1 (Lower half): Title --- */
+        .view-1-title {
+            padding: 40px 50px;
+            border-bottom: 1px solid var(--text-white);
+        }
+
+        .view-1-title h2 {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            font-weight: normal;
+        }
+
+        /* --- View 2: Content & Illustration --- */
+        .view-2 {
+            display: flex;
+            padding: 50px;
+            gap: 50px;
+            border-bottom: 1px solid var(--text-white);
+        }
+
+        .text-content {
+            flex: 1;
+        }
+
+        .text-content p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 20px;
+        }
+
+        .image-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Placeholder styling to represent the illustration space */
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23222"/></svg>') no-repeat center center;
+            background-size: cover;
+            border-radius: 10px;
+            min-height: 400px;
+        }
+
+        /* --- View 3: Services Grid --- */
+        .view-3 {
+            padding: 60px 50px;
+            text-align: center;
+        }
+
+        .services-main-title {
+            font-family: var(--font-seasons);
+            font-size: 4.5rem;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .services-subtitle {
+            font-family: var(--font-canva);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            border: 1px solid var(--text-white);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 350px;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-seasons);
+            font-size: 1.8rem;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        .service-image-placeholder {
+            width: 100%;
+            flex: 1;
+            background-color: #111; /* Placeholder for illustrations */
+            border-radius: 8px;
+        }
+
+        .btn-contact-now {
+            background-color: var(--text-white);
+            color: var(--box-bg);
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 1.5rem;
+            padding: 15px 50px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-contact-now:hover {
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <section class="hero-section">
+        <h1 class="hero-title">DESIGN<br>& GROWTH</h1>
+        <div class="floating-buttons">
+            <a href="#" class="float-btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" class="float-btn btn-contact"><i class="fa-solid fa-square-pen"></i></a>
+        </div>
+    </section>
+
+    <main class="content-wrapper">
+        
+        <section class="view-1-title">
+            <h2>Why Strong Design Matters for Your Business ?</h2>
+        </section>
+
+        <section class="view-2">
+            <div class="text-content">
+                <p>In today's digital world, your design is often the first impression customers have of your brand. Strong and professional visuals help your business stand out, build trust, and create a lasting impact on your audience.</p>
+                <p>A well-crafted design not only grabs attention but also communicates your brand identity, values, and message clearly. From increasing engagement and credibility to improving marketing performance and conversions, great design plays a major role in business growth.</p>
+                <p>With the right graphics and branding, you can attract more customers, strengthen your online presence, and turn attention into real business opportunities and sales.</p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-3">
+            <h2 class="services-main-title">Our Graphics Designing Services</h2>
+            <p class="services-subtitle">With a passion for design and an eye for detail, we offer a range of services to elevate your popularity & your brand's digital identity</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Social Media Post<br>Design</h3>
+                    <div class="service-image-placeholder"></div>
+                </div>
+                <div class="service-card">
+                    <h3>Poster Design</h3>
+                    <div class="service-image-placeholder"></div>
+                </div>
+                <div class="service-card">
+                    <h3>Monthly Content<br>Management</h3>
+                    <div class="service-image-placeholder"></div>
+                </div>
+                <div class="service-card">
+                    <h3>Wedding & Special<br>Event Invitations</h3>
+                    <div class="service-image-placeholder"></div>
+                </div>
+            </div>
+
+            <button class="btn-contact-now">CONTACT NOW</button>
+        </section>
+
+    </main>
+
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading the navbar:', error));
+    </script>
+</body>
+</html>

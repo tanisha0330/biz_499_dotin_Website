@@ -1,92 +1,30 @@
-<style>
-    .nav-wrapper {
-        width: 100%;
-        padding: 20px 40px;
-        box-sizing: border-box;
-        background: #000;
-    }
-
-    .custom-navbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 10px 25px;
-        box-sizing: border-box;
-        border: 1px solid #444; /* Subtle border like the image */
-        border-radius: 50px; /* Fully rounded capsule shape */
-        background: #000;
-    }
-
-    .nav-logo {
-        display: flex;
-        align-items: center;
-        color: #fff;
-        font-family: 'Archivo', sans-serif;
-        font-weight: 900;
-        font-size: 20px;
-        text-decoration: none;
-    }
-
-    .nav-logo img {
-        height: 30px;
-        margin-right: 12px;
-    }
-
-    .nav-menu {
-        display: flex;
-        gap: 35px;
-        align-items: center;
-    }
-
-    .nav-menu a {
-        color: #fff;
-        text-decoration: none;
-        font-family: 'Archivo', sans-serif;
-        font-size: 16px;
-        font-weight: 900; /* Heavy weight as seen in image */
-        display: flex;
-        align-items: center;
-        gap: 5px;
-    }
-
-    /* Down arrow icon styling */
-    .nav-menu a span {
-        font-size: 12px;
-        margin-top: 2px;
-    }
-
-    .nav-cta {
-        background: #fff;
-        color: #000;
-        padding: 10px 25px;
-        border-radius: 50px;
-        text-decoration: none;
-        font-family: 'Archivo', sans-serif;
-        font-weight: 900;
-        font-size: 15px;
-    }
-
-    @media (max-width: 900px) {
-        .nav-menu { display: none; }
-        .nav-wrapper { padding: 10px; }
-    }
-</style>
-
-<div class="nav-wrapper">
+﻿<div class="nav-wrapper">
     <nav class="custom-navbar">
-        <a href="/" class="nav-logo">
+        <a href="main.html" class="nav-logo">
             <img src="components/favicon_64x64.png" alt="Biz499 Logo">
             Biz499
         </a>
         
         <div class="nav-menu">
-            <a href="#">About</a>
-            <a href="#">Locations</a>
-            <a href="#">Services <span>▼</span></a>
-            <a href="#">Contact <span>▼</span></a>
-            <a href="#">Careers</a>
+            <a href="main.html#about">About</a>
+            <a href="location.html">Locations</a>
+            
+            <div class="dropdown">
+                <a href="main.html#services" style="cursor: pointer;">Services <span>▼</span></a>
+                <div class="dropdown-menu">
+                    <a href="website-design.html">Website Design</a>
+                    <a href="digital-marketing.html">Digital Marketing</a>
+                    <a href="ecommerce.html">E-commerce Websites</a>
+                    <a href="wordpress-development.html">WordPress Development</a>
+                    <a href="graphics-designing.html">Graphics Designing</a>
+                    <a href="wedding-design.html">Wedding Design</a>
+                </div>
+            </div>
+            
+            <a href="main.html#contact">Contact <span>▼</span></a>
+            <a href="job.html">Careers</a>
         </div>
 
-        <a href="#" class="nav-cta">Explore Services</a>
+        <a href="main.html#services" class="nav-cta">Explore Services</a>
     </nav>
 </div>

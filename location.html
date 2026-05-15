@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 | Locations</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,125,400;0,125,700;0,125,900;1,125,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="navbar.css?v=2">
+</head>
+    
+    
+</head>
+<body>
+    <div id="navbar-container" style="position: sticky; top: 0; z-index: 9999; width: 100%;"></div>
+    
+    <div class="relative z-1 w-full pt-0">
+    <!-- Permanent Navigation -->
+    
+
+    <!-- MAIN CONTENT -->
+    <div class="relative z-10 w-full pt-0">
+        
+        <section class="section-wrapper">
+            <div class="jobs-border-box" style="padding-top: 80px; padding-bottom: 80px;">
+                <h1 class="jobs-main-heading" style="margin-bottom: 50px;">LOCATIONS</h1>
+                
+                <div class="jobs-container" style="align-items: center; max-width: 500px;">
+                    <a href="#" class="location-btn">SURAT</a>
+                    <a href="#" class="location-btn">AHEMDABAD</a>
+                    <a href="#" class="location-btn">BARODA</a>
+                </div>
+
+                <a href="main.html#contact" class="btn-contact-now" style="margin-top: 20px;">CONTACT NOW</a>
+            </div>
+        </section>
+        
+    </div>
+
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading the navbar:', error));
+    </script>
+</body>
+</html>
+
+

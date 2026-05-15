@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - Website Designing</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,125,400;0,125,700;0,125,900;1,125,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="navbar.css?v=2">
+
+    <style>
+        :root {
+            --bg-color: #050505;
+            --box-bg: #000000;
+            --red-accent: #e21e26;
+            --light-red: #d93844;
+            --text-white: #ffffff;
+            --font-archivo: 'Archivo', sans-serif;
+            --font-anton: 'Anton', sans-serif;
+            --font-seasons: 'The Seasons', 'Playfair Display', serif;
+            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            overflow-x: hidden;
+        }
+
+        /* Main Content Wrapper */
+        .content-wrapper {
+            margin: 20px 40px;
+            border: 1px solid var(--text-white);
+            min-height: 150vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- View 1: Website Designing --- */
+        .view-1 {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .main-heading {
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 6.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            transform: scaleX(1.1);
+        }
+
+        .sub-heading {
+            font-family: var(--font-seasons);
+            font-size: 2.5rem;
+            font-weight: normal;
+            margin-bottom: 60px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding-bottom: 60px;
+        }
+
+        .card {
+            background-color: var(--red-accent);
+            width: 280px;
+            height: 280px;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .card i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-family: var(--font-canva);
+            font-weight: bold;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-family: var(--font-canva);
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        /* --- View 2: What We Design --- */
+        .view-2 {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .red-banner {
+            background-color: var(--light-red);
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .red-banner h2 {
+            font-family: var(--font-canva);
+            font-weight: normal;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .services-columns {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .service-col {
+            flex: 1;
+            padding: 0 30px;
+            position: relative;
+        }
+
+        .service-col:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .service-col h4 {
+            font-family: var(--font-canva);
+            font-size: 1.4rem;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .service-col p {
+            font-family: var(--font-canva);
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 150px;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-family: var(--font-anton);
+            font-size: 6rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-family: var(--font-canva);
+            font-size: 1.1rem;
+        }
+
+        .why-choose-us {
+            text-align: center;
+            padding: 40px 0 80px;
+        }
+
+        .why-choose-us h2 {
+            font-family: var(--font-seasons);
+            font-size: 4rem;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .btn-know-more {
+            background-color: var(--text-white);
+            color: var(--box-bg);
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="content-wrapper">
+        <section class="view-1">
+            <h1 class="main-heading">Website Designing</h1>
+            <h2 class="sub-heading">What we offer ?</h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <i class="fa-solid fa-server"></i>
+                    <h3>Free Hosting</h3>
+                    <p>Get a free domain with our website package.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-globe"></i>
+                    <h3>Free Domain</h3>
+                    <p>Enjoy free hosting for your website.</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <h3>Free SSL</h3>
+                    <p>Secure your website with a free SSL certificate.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="view-2">
+            <div class="red-banner">
+                <h2>What We Design</h2>
+                <div class="services-columns">
+                    <div class="service-col">
+                        <h4>Lead Generating Websites</h4>
+                        <p>Our dynamic websites are tailored to your business needs, offering flexibility and interactivity.</p>
+                    </div>
+                    <div class="service-col">
+                        <h4>Dynamic Websites</h4>
+                        <p>Our dynamic websites are tailored to your business needs, offering flexibility and interactivity.</p>
+                    </div>
+                    <div class="service-col">
+                        <h4>Ecommerce Websites</h4>
+                        <p>We create stunning online stores that drive sales and provide an exceptional shopping experience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h2>300+</h2>
+                    <p>Websites Designed and counting</p>
+                </div>
+                <div class="stat-item">
+                    <h2>200+</h2>
+                    <p>Happy Clients</p>
+                </div>
+            </div>
+
+            <div class="why-choose-us">
+                <h2>Why Choose US?</h2>
+                <a href="website-development.html" class="btn-know-more">Click here to know more</a>
+            </div>
+        </section>
+    </main>
+    <script>
+    // Adding a timestamp forces the browser to bypass the cache and grab the newest version
+    const cacheBuster = new Date().getTime();
+    
+    fetch(`navbar.html?t=${cacheBuster}`)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar-container').innerHTML = data;
+        })
+        .catch(error => console.error('Error loading the navbar:', error));
+</script>
+
+   
+</body>
+</html>
+

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - Custom Indian Wedding Invitations</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="navbar.css?v=2">
+
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --bg-color: #050505;
+            --box-bg: #000000;
+            --text-white: #ffffff;
+            
+            /* Specific Section Background Colors */
+            --bg-hero: #6a0b0b;     /* Dark Red */
+            --bg-plum: #5c162e;     /* Vintage/Fusion/Islamic */
+            --bg-green: #07251d;    /* Royal/Hindu */
+            --bg-red: #6e1818;      /* Creative/Hindi-Gujarati */
+            --bg-orange: #f26b24;   /* Services Grid */
+            
+            /* Fonts as specified */
+            --font-archivo: 'Archivo', sans-serif;
+            --font-anton: 'Anton', sans-serif;
+            --font-seasons: 'The Seasons', 'Playfair Display', serif;
+            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            overflow-x: hidden;
+        }
+
+        /* Main Content Wrapper */
+        .content-wrapper {
+            margin: 20px 40px 40px;
+            border: 1px solid var(--text-white);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Generic Section Styles */
+        section {
+            padding: 80px 60px;
+            border-bottom: 1px solid var(--text-white);
+        }
+        
+        section:last-child {
+            border-bottom: none;
+        }
+
+        /* --- View 1: Hero Section --- */
+        .wedding-hero {
+            background-color: var(--bg-hero);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 60vh;
+        }
+
+        .wedding-hero h1 {
+            font-family: var(--font-seasons);
+            font-size: 5.5rem;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .wedding-hero h2 {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            font-weight: normal;
+            margin-bottom: 40px;
+        }
+
+        .wedding-hero p {
+            font-family: var(--font-canva);
+            font-size: 1.2rem;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* --- Alternating Split Views (Text + Image) --- */
+        .wedding-split {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            min-height: 70vh;
+        }
+
+        .wedding-split.row-reverse {
+            flex-direction: row-reverse;
+        }
+
+        .split-text {
+            flex: 1;
+        }
+
+        .split-text h2 {
+            font-family: var(--font-seasons);
+            font-size: 4rem;
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .wedding-split.row-reverse .split-text {
+            text-align: right;
+        }
+
+        .split-text p {
+            font-family: var(--font-canva);
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .wedding-split.row-reverse .split-text p {
+            margin-left: auto;
+        }
+
+        .split-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Placeholder for the illustration */
+            min-height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="transparent"/></svg>') no-repeat center center;
+            background-size: contain;
+        }
+
+        /* Specific Backgrounds */
+        .bg-plum { background-color: var(--bg-plum); }
+        .bg-green { background-color: var(--bg-green); }
+        .bg-red { background-color: var(--bg-red); }
+
+        /* --- Services Grid Section --- */
+        .wedding-services {
+            background-color: var(--bg-orange);
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .wedding-services h2 {
+            font-family: var(--font-seasons);
+            font-size: 4.5rem;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .wedding-services .subtitle {
+            font-family: var(--font-canva);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .service-box {
+            background-color: var(--box-bg);
+            border: 1px solid var(--text-white);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 400px;
+        }
+
+        .service-box h3 {
+            font-family: var(--font-seasons);
+            font-size: 2rem;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            min-height: 80px; /* Aligns titles if they wrap differently */
+        }
+
+        .service-img-placeholder {
+            width: 100%;
+            flex: 1;
+            background-color: #111; /* Dark placeholder for illustrations inside the box */
+            border-radius: 5px;
+        }
+
+        .btn-contact-now {
+            background-color: var(--text-white);
+            color: var(--box-bg);
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 1.5rem;
+            padding: 15px 50px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-contact-now:hover {
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="content-wrapper">
+        
+        <section class="wedding-hero">
+            <h1>Custom Indian Wedding<br>Invitations:</h1>
+            <h2>Caricatures, Videos & Cultural Themes</h2>
+            <p>Explore our specialized Indian Wedding Invitation services, offering Couple Caricatures, short Video Invites, and themed designs. Choose from Royal, Creative, Hindu, Muslim, Hindi, and Gujarati themes for invitations that blend tradition with personal style, making your big day unforgettable.</p>
+        </section>
+
+        <section class="wedding-split bg-plum">
+            <div class="split-text">
+                <h2>Timeless Allure: Vintage Classic<br>Wedding Invitations</h2>
+                <p>Step back in time with our Vintage Classic themed wedding invitations, reminiscent of India's rich historical era. Featuring classic fonts, retro patterns, and a palette of sophisticated colors, these invitations are perfect for those who wish to honor the past while celebrating the future. They embody elegance and timelessness, appealing to lovers of all things vintage and classical.</p>
+            </div>
+            <div class="split-image">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='rgba(255,255,255,0.1)' rx='20'/><text x='50%' y='50%' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'>Illustration</text></svg>" alt="Vintage Illustration">
+            </div>
+        </section>
+
+        <section class="wedding-split row-reverse bg-plum">
+            <div class="split-text">
+                <h2>Blend of Modernity : Fusion<br>Contemporary Wedding Invitations</h2>
+                <p>Experience the perfect blend of modern aesthetics and traditional elements with our Fusion Contemporary wedding invitations. These designs mix contemporary art styles with classic Indian motifs, offering a fresh, eclectic look. Ideal for couples who appreciate a modern twist to traditional symbolism, these invitations are a testament to creative expression.</p>
+            </div>
+            <div class="split-image">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='rgba(255,255,255,0.1)' rx='20'/><text x='50%' y='50%' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'>Illustration</text></svg>" alt="Fusion Illustration">
+            </div>
+        </section>
+
+        <section class="wedding-split bg-green">
+            <div class="split-text">
+                <h2>Regal Elegance: Royal Indian<br>Wedding Invitations</h2>
+                <p>Immerse in the splendor of royal heritage with our Royal themed wedding invitations. Inspired by the opulence of Indian palaces and the elegance of royal traditions, these invitations are crafted with rich colors, intricate patterns, and luxurious details. Perfect for couples seeking to infuse their special day with a touch of majesty.</p>
+            </div>
+            <div class="split-image">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='rgba(255,255,255,0.1)' rx='20'/><text x='50%' y='50%' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'>Illustration</text></svg>" alt="Royal Illustration">
+            </div>
+        </section>
+
+        <section class="wedding-split row-reverse bg-red">
+            <div class="split-text">
+                <h2>Innovative Charm: Creative<br>Wedding Invites</h2>
+                <p>Celebrate your unique love story with our Creative themed wedding invitations. These invites break the mold with innovative designs, unconventional layouts, and a playful use of colors and graphics. Tailored for couples who desire a modern, artistic twist to their wedding announcements.</p>
+            </div>
+            <div class="split-image">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='rgba(255,255,255,0.1)' rx='20'/><text x='50%' y='50%' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'>Illustration</text></svg>" alt="Creative Illustration">
+            </div>
+        </section>
+
+        <section class="wedding-split bg-plum">
+            <div class="split-text">
+                <h2>Islamic Elegance: Muslim Wedding<br>Invites</h2>
+                <p>Reflect the beauty of Islamic culture in your wedding invitations. Our Muslim themed invites are adorned with Islamic geometric patterns, calligraphy, and motifs that evoke the spiritual and aesthetic heritage of Islam. They are designed to gracefully announce your union in a way that respects and celebrates Islamic traditions.</p>
+            </div>
+            <div class="split-image">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='rgba(255,255,255,0.1)' rx='20'/><text x='50%' y='50%' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'>Illustration</text></svg>" alt="Islamic Illustration">
+            </div>
+        </section>
+
+        <section class="wedding-split row-reverse bg-green">
+            <div class="split-text">
+                <h2>Traditional Grace: Hindu Wedding<br>Invitations</h2>
+                <p>Honor the rich traditions of Hindu weddings with invitations that encapsulate the essence of these ancient rituals. Our Hindu themed invites feature traditional motifs, auspicious symbols, and Sanskrit shlokas, all harmoniously blended in designs that resonate with cultural significance and timeless grace.</p>
+            </div>
+            <div class="split-image">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='rgba(255,255,255,0.1)' rx='20'/><text x='50%' y='50%' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'>Illustration</text></svg>" alt="Hindu Illustration">
+            </div>
+        </section>
+
+        <section class="wedding-split bg-hero"> <div class="split-text">
+                <h2>Cultural Richness: Hindi & Gujarati<br>Wedding Invitations</h2>
+                <p>Embrace the linguistic and cultural diversity of India with our Hindi and Gujarati themed wedding invitations. These invites are not just about language but also about celebrating regional artistry and motifs. From traditional designs to contemporary styles, they represent the vibrant cultural tapestry of Hindi and Gujarati communities.</p>
+            </div>
+            <div class="split-image">
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='rgba(255,255,255,0.1)' rx='20'/><text x='50%' y='50%' fill='white' font-family='sans-serif' font-size='16' text-anchor='middle'>Illustration</text></svg>" alt="Hindi & Gujarati Illustration">
+            </div>
+        </section>
+
+        <section class="wedding-services">
+            <h2>Transform Your Wedding Invitations</h2>
+            <p class="subtitle">Each service is crafted meticulously to capture the essence of your love story and enhance the allure of your special day.</p>
+            
+            <div class="services-grid">
+                <div class="service-box">
+                    <h3>Couple Caricatures</h3>
+                    <div class="service-img-placeholder"></div>
+                </div>
+                <div class="service-box">
+                    <h3>10 Second Video<br>Invitation</h3>
+                    <div class="service-img-placeholder"></div>
+                </div>
+                <div class="service-box">
+                    <h3>50-Second Wedding<br>Event Schedule<br>Video</h3>
+                    <div class="service-img-placeholder"></div>
+                </div>
+                <div class="service-box">
+                    <h3>Custom Video<br>Generation</h3>
+                    <div class="service-img-placeholder"></div>
+                </div>
+            </div>
+
+            <button class="btn-contact-now">CONTACT NOW</button>
+        </section>
+
+    </main>
+
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading the navbar:', error));
+    </script>
+</body>
+</html>

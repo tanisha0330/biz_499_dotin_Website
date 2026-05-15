@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 | Jobs At Surat</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wdth,wght@0,125,400;0,125,700;0,125,900;1,125,900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+     <link rel="stylesheet" href="navbar.css?v=2">
+    
+   
+</head>
+<body>
+    <div id="navbar-container"></div>
+    <div id="navbar-placeholder" style="position: sticky; top: 0; z-index: 1000; width: 100%;"></div>
+    <div id="navbar-placeholder" style="position: sticky; top: 0; z-index: 1000; width: 100%;"></div>
+
+    <!-- Permanent Navigation -->
+    
+
+    <!-- MAIN CONTENT -->
+    <div class="relative z-10 w-full pt-28">
+        
+        <section class="section-wrapper">
+            <div class="jobs-border-box">
+                <h1 class="jobs-main-heading">JOBS AT SURAT</h1>
+                <p class="jobs-description">
+                    Connect with top employers and advance your career in sales, development, or design. Browse our listings and apply today.
+                </p>
+                
+                <div class="jobs-container">
+                    <div class="job-row">
+                        <a href="#" class="job-btn">Dynamic Sales</a>
+                        <a href="#" class="job-btn">Full Stack Developer</a>
+                    </div>
+                    <div class="job-row">
+                        <a href="#" class="job-btn">Mobile App Development</a>
+                        <a href="#" class="job-btn">Graphic Design</a>
+                    </div>
+                    <div class="job-row centered">
+                        <a href="#" class="job-btn">Digital Marketing</a>
+                    </div>
+                </div>
+
+                <a href="main.html#contact" class="btn-contact-now">CONTACT NOW</a>
+            </div>
+        </section>
+        
+    </div>
+
+    <script>
+
+    // Adding a timestamp forces the browser to bypass the cache and grab the newest version
+    const cacheBuster = new Date().getTime();
+    
+    fetch(`navbar.html?t=${cacheBuster}`)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar-container').innerHTML = data;
+        })
+        .catch(error => console.error('Error loading the navbar:', error));
+</script>
+    
+</body>
+</html>
+
+
+
+
+

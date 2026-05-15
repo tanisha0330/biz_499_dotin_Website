@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz499 - WordPress Development</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="navbar.css?v=2">
+
+    <style>
+        /* CSS Variables & Reset */
+        :root {
+            --bg-color: #050505;
+            --box-bg: #000000;
+            --text-white: #ffffff;
+            --red-accent: #e21e26;
+            
+            /* Fonts as specified */
+            --font-archivo: 'Archivo', sans-serif;
+            --font-anton: 'Anton', sans-serif;
+            --font-seasons: 'The Seasons', 'Playfair Display', serif;
+            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            font-family: var(--font-canva);
+            overflow-x: hidden;
+        }
+
+        /* Main Content Wrapper */
+        .content-wrapper {
+            margin: 20px 40px;
+            border: 1px solid var(--text-white);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Generic View Styles */
+        .view-section {
+            padding: 80px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+
+        .text-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .text-content-right {
+            padding-right: 0;
+            padding-left: 40px;
+            text-align: right;
+        }
+
+        .image-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-heading {
+            font-family: var(--font-seasons);
+            font-size: 4.5rem;
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+
+        .section-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+        }
+
+        /* --- View 1: Header & Offerings --- */
+        .view-1 {
+            flex-direction: column;
+            text-align: center;
+            padding: 60px 40px 100px;
+            min-height: auto;
+        }
+
+        .main-heading {
+            font-family: var(--font-archivo);
+            font-weight: 900;
+            font-size: 6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            transform: scaleX(1.1);
+        }
+
+        .intro-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .sub-heading {
+            font-family: var(--font-seasons);
+            font-size: 3.5rem;
+            font-weight: normal;
+            color: var(--red-accent);
+            margin-bottom: 60px;
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 100px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .offer-grid p {
+            font-family: var(--font-canva);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .offer-grid .red-text {
+            color: var(--red-accent);
+        }
+
+        /* --- View 2: User-Friendly WordPress --- */
+        .view-2 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23ffcccc"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+        /* --- View 3: Stunning Designs (Right Aligned Text) --- */
+        .view-3 {
+            flex-direction: row-reverse;
+        }
+        
+        .view-3 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23ffcccc"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+        /* --- View 4: Exceptional Design --- */
+        .view-4 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23ffcccc"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+        /* --- View 5: Client-Centric Part 1 (Right Aligned Text) --- */
+        .view-5 {
+            flex-direction: row-reverse;
+        }
+        
+        .view-5 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23ffcccc"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+        /* --- View 6: Client-Centric Part 2 --- */
+        .view-6 .image-content {
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23ffcccc"/></svg>') no-repeat center center;
+            background-size: contain;
+            border: 2px dashed #555;
+            border-radius: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="navbar-container"></div>
+
+    <main class="content-wrapper">
+        
+        <section class="view-1">
+            <h1 class="main-heading">WORDPRESS DEVELOPMENT</h1>
+            <p class="intro-text">
+                Build a powerful online presence with Biz499's expert WordPress development services. We create modern, fast, and user-friendly websites designed to grow your brand and drive real business results.
+            </p>
+            
+            <h2 class="sub-heading">What we Offer ?</h2>
+            
+            <div class="offer-grid">
+                <p>WordPress Website Development</p>
+                <p class="red-text" style="text-align: right;">Maintenance & Support</p>
+                
+                <p class="red-text">Responsive Design</p>
+                <p style="text-align: right;">Website Migration</p>
+                
+                <p>WordPress Theme Customization</p>
+                <p class="red-text" style="text-align: right;">Website Optimization</p>
+            </div>
+        </section>
+
+        <section class="view-section view-2">
+            <div class="text-content">
+                <h2 class="section-heading">User-Friendly WordPress<br>Development</h2>
+                <p class="section-text">
+                    We specialize in building websites that are not only visually appealing but also user-friendly and intuitive. Leveraging our extensive knowledge of WordPress, we craft websites that are easy to navigate, ensuring a seamless user experience for your visitors. From small businesses to large enterprises, we've successfully developed WordPress websites for a diverse range of clients, each with unique requirements and goals.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-3">
+            <div class="text-content text-content-right">
+                <h2 class="section-heading">Stunning WordPress Website<br>Designs</h2>
+                <p class="section-text" style="margin-left: auto;">
+                    When it comes to design, our talented WordPress website designers are adept at transforming your ideas into captivating visuals. They understand the importance of creating a website that reflects your brand identity and resonates with your target market. With their creative design skills and deep understanding of WordPress, they ensure that your website stands out from the competition while maintaining a cohesive and professional look.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-4">
+            <div class="text-content">
+                <h2 class="section-heading">Exceptional WordPress Website<br>Design</h2>
+                <p class="section-text">
+                    In an ever-evolving digital landscape, having a well-designed and highly functional website is crucial. Our skilled WordPress website developers recognize the power and versatility of the WordPress platform. We have the expertise to create customized solutions tailored to your specific needs, enabling you to make a lasting impression on your target audience.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-5">
+            <div class="text-content text-content-right">
+                <h2 class="section-heading">Client-Centric WordPress<br>Solutions</h2>
+                <p class="section-text" style="margin-left: auto;">
+                    As a trusted WordPress development agency, we place great emphasis on client satisfaction and collaboration. We believe that successful projects are built on effective communication and understanding. That's why we work closely with you to comprehend your unique requirements, business objectives, and target audience. By incorporating your insights and feedback throughout the development process, we ensure that the end result aligns perfectly with your vision.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+        <section class="view-section view-6">
+            <div class="text-content">
+                <h2 class="section-heading">Client-Centric WordPress<br>Solutions</h2>
+                <p class="section-text">
+                    Choosing us as your trusted WordPress development partner means gaining access to a team of professionals who are passionate about delivering excellence. Our WordPress website developers and designers stay up-to-date with the latest industry trends and best practices, ensuring that your website is equipped with the most advanced features and functionalities. We are committed to providing you with a website that not only looks impressive but also performs flawlessly across all devices.
+                </p>
+            </div>
+            <div class="image-content">
+                </div>
+        </section>
+
+    </main>
+
+    <script>
+        fetch('navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading the navbar:', error));
+    </script>
+</body>
+</html>

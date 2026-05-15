@@ -1,0 +1,134 @@
+.nav-wrapper {
+    position: fixed; /* Sticky ki jagah Fixed taki ye hamesha upar rahe */
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    padding: 20px 40px;
+    box-sizing: border-box;
+    background: #000000; 
+}
+
+.custom-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 25px;
+    box-sizing: border-box;
+    border: 1px solid #444; 
+    border-radius: 50px; 
+    background: #000;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    color: #fff;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    text-decoration: none;
+}
+
+.nav-logo img {
+    height: 30px;
+    margin-right: 12px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Archivo', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-menu a span {
+    font-size: 12px;
+    margin-top: 2px;
+}
+
+.nav-cta {
+    background: #fff;
+    color: #000;
+    padding: 10px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+}
+
+/* --- Dropdown Styling (Solid Black) --- */
+.dropdown {
+    position: relative;
+    padding: 10px 0;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%; 
+    left: -20px; 
+    
+    /* Forced Solid Black - No Glassmorphism */
+    background: #000000 !important; 
+    backdrop-filter: none !important; 
+    -webkit-backdrop-filter: none !important; /* For Safari */
+    
+    border: 1px solid #444;
+    border-radius: 15px;
+    padding: 15px 0;
+    min-width: 240px; 
+    flex-direction: column;
+    gap: 12px;
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+}
+
+.dropdown:hover .dropdown-menu {
+    display: flex;
+}
+
+.dropdown-menu a {
+    padding: 0 20px;
+    font-size: 15px;
+    color: #ffffff;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    color: #cccccc; 
+    padding-left: 25px; 
+}
+
+@media (max-width: 900px) {
+    .nav-menu { display: none; }
+    .nav-wrapper { padding: 10px; }
+}
+
+
+
+
+.contact-morph-svg {
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    display: block;
+}
+
+.morph-shape {
+    transform-origin: center;
+}
+
+.letter-path {
+    visibility: hidden; /* Hide the reference letters */
+}
