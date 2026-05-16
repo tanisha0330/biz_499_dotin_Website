@@ -3,437 +3,665 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biz499 - Website Development</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="navbar.css?v=2">
+    <title>Website Development - biz499</title>
+
+    <link rel="stylesheet" href="navbar.css">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
 
     <style>
+        /* Base Reset & Light Spotlight Theme */
         :root {
-            --bg-color: #050505;
-            --box-bg: #000000;
             --red-accent: #e21e26;
-            --text-white: #ffffff;
-            --text-grey: rgba(60, 60, 60, 0.9);
-            --font-archivo: 'Archivo', sans-serif;
-            --font-anton: 'Anton', sans-serif;
-            --font-seasons: 'The Seasons', 'Playfair Display', serif;
-            --font-canva: 'Canva Sans', 'Open Sans', sans-serif;
+            --text-dark: #111111;
+            --text-grey: #555555;
+            --number-grey: rgba(0, 0, 0, 0.04); /* Faint watermark for light theme */
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            cursor: none; 
+            /* STRICTLY MORI FONT EVERYWHERE */
+            font-family: "Mori", "Mori Fallback", sans-serif !important;
         }
-
+        
         body {
-            background-color: var(--bg-color);
-            color: var(--text-white);
-            font-family: var(--font-canva);
+            /* Light source radial gradient from website-designing */
+            background: radial-gradient(circle at 50% 0%, #ffffff 0%, #ececec 45%, #d1d1d1 100%);
+            background-attachment: fixed;
+            color: var(--text-dark); 
             overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
         }
 
-        /* Main Content Wrapper */
-        .content-wrapper {
-            margin: 20px 40px;
-            border: 1px solid var(--text-white);
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 100px;
-        }
+        .red-accent { color: var(--red-accent); }
 
-        /* --- View 1: Hero Text --- */
-        .view-1 {
-            padding: 60px 50px 20px;
-        }
-
-        .hero-title {
-            font-family: var(--font-seasons);
-            font-size: 3.5rem;
-            font-weight: normal;
-            font-style: italic;
-            font-color: var(--text-grey);
-            line-height: 1.3;
-            margin-bottom: 40px;
-            max-width: 900px;
-        }
-
-        .hero-title .archivo-bold {
-            font-family: var(--font-archivo);
-            font-weight: normal;
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-weight: 900;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
-        .hero-title .seasons-bold {
-            font-family: var(--font-archivo);
-            font-weight: bold;
+        /* --- The Geometric Juggling Cursor (Light Theme Version) --- */
+        .gradient-blob {
+            position: fixed;
+            top: 0; left: 0;
+            width: 60px; height: 60px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.1), rgba(0,0,0,0.05));
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998; 
+            transform: translate(-50%, -50%);
+            backdrop-filter: blur(4px); 
+            border: 1px solid rgba(255,255,255,0.4);
         }
 
-        .hero-title .red-text {
-            color: var(--red-accent);
+        .gradient-blob.hover-active {
+            width: 150px; height: 150px;
+            backdrop-filter: invert(100%) grayscale(100%); 
+            border: none;
+        }
+
+        .cursor-dot {
+            position: fixed;
+            top: 0; left: 0;
+            width: 6px; height: 6px;
+            background: var(--text-dark); 
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- View 1: Hero Section --- */
+        .hero {
+            padding: 160px 5vw 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+           
+        }
+
+        .title-mask {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        h1.main-heading {
+            font-size: 7vw;
+            font-style: italic; 
+            line-height: 1;
+            margin: 0;
+            color: #000000;
+            transform: translateY(100%); 
+        }
+
+        .hero-content-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5rem;
         }
 
         .hero-text {
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 30px;
-            max-width: 950px;
-            color: rgba(255,255,255,0.9);
+            flex: 1;
         }
 
-        /* --- View 2: For You We Can Boxes --- */
-        .view-2 {
-            padding: 20px 50px 60px;
-            text-align: center;
+        .hero-sub {
+            font-size: 2.2rem;
+            text-transform: none;
+            font-weight: 500;
+            line-height: 1.4;
+            color: #333333;
+            margin-bottom: 2rem;
         }
 
-        .for-you-heading {
-            font-family: var(--font-seasons);
-            font-size: 3.5rem;
-            font-style: italic;
-            margin-bottom: 50px;
-        }
-
-        .connected-boxes-wrapper {
-            position: relative;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1000px;
-            margin: 0 auto 80px;
-        }
-
-        .connecting-line {
-            position: absolute;
-            top: 50%;
-            left: 5%;
-            right: 5%;
-            height: 2px;
-            background-color: var(--text-white);
-            z-index: 1;
-        }
-
-        .red-box {
-            background-color: var(--red-accent);
-            padding: 15px 30px;
-            font-family: var(--font-canva);
-            font-weight: bold;
-            font-size: 1.2rem;
-            z-index: 2;
-            text-align: center;
-            width: 22%;
-        }
-
-        /* --- View 3: A Website Partner --- */
-        .view-3 {
-            padding: 40px 50px;
-            text-align: center;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .partner-heading {
-            font-family: var(--font-seasons);
-            font-size: 3.5rem;
-            font-weight: normal;
-            margin-bottom: 30px;
-        }
-
-        .partner-text {
+        .hero-desc {
             font-size: 1.1rem;
-            line-height: 1.6;
-            color: rgba(255,255,255,0.9);
-        }
-        
-        .partner-text .red-highlight {
-            color: var(--red-accent);
+            font-weight: 400;
+            color: var(--text-grey);
+            max-width: 600px;
+            margin-bottom: 1rem;
         }
 
-        .partner-text .italic-focus {
-            font-style: italic;
+        /* 4-Part Split Image */
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .split-grid {
+            width: 450px; 
+            height: 450px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 0; 
+            transition: gap 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .split-grid:hover { gap: 20px; }
+
+        .split-piece {
+            background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80');
+            background-size: 200% 200%;
+            border-radius: 4px;
+            transition: border-radius 0.6s ease, filter 0.6s ease;
+            filter: grayscale(100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .split-grid:hover .split-piece {
+            border-radius: 20px;
+            filter: grayscale(0%);
+        }
+
+        .piece-1 { background-position: 0% 0%; }
+        .piece-2 { background-position: 100% 0%; }
+        .piece-3 { background-position: 0% 100%; }
+        .piece-4 { background-position: 100% 100%; }
+
+        /* --- View 2: For You We Can --- */
+        .for-you-section {
+            padding: 8rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 50vh;
+        }
+
+        .typing-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-grey);
+            margin-bottom: 1rem;
+            min-height: 3.5rem; 
+        }
+
+        .cycler-box {
+            position: relative;
+            height: 120px; 
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cycle-text {
+            position: absolute;
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #000000;
+            text-align: center;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        /* --- View 3: Natural Wavy Text (PINNED SCROLL) --- */
+        .wavy-section {
+            width: 100%;
+            height: 100vh; /* Full screen height to pin properly */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden; 
+        }
+
+        .wavy-svg {
+            width: 100%;
+            min-width: 1200px; /* Ensure curve is big enough */
+            height: 300px;
+            overflow: visible;
+        }
+
+        .wavy-text {
+            font-size: 5rem;
+            font-weight: 900;
+            fill: transparent;
+            /* Dark stroke for light theme */
+            stroke: #000000;
+            stroke-width: 2px;
+            letter-spacing: 2px;
         }
 
         /* --- View 4: Timeline --- */
-        .view-4 {
-            padding: 80px 100px;
+        .timeline-section {
+            padding: 12rem 5vw;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
-        .timeline-heading {
-            font-family: var(--font-seasons);
-            font-size: 3.5rem;
-            text-align: center;
-            margin-bottom: 60px;
-            font-weight: normal;
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem 4rem;
         }
 
-        .timeline {
+        .step-block {
             position: relative;
-            margin-left: 50px;
-            padding-left: 60px;
-            border-left: 2px dotted var(--text-white);
+            padding: 2rem 0;
         }
 
-        .timeline-item {
-            position: relative;
-            margin-bottom: 50px;
-        }
-
-        .timeline-item::before {
-            content: '';
+        .step-number {
+            font-size: 14rem;
+            font-weight: 900;
+            color: var(--number-grey);
+            line-height: 0.7;
             position: absolute;
-            left: -80px;
-            top: 0;
-            width: 35px;
-            height: 35px;
-            background-color: var(--text-white);
-            border-radius: 50%;
+            top: -20px;
+            left: -10px;
+            z-index: 0;
+            user-select: none;
         }
 
-        .timeline-item h3 {
-            font-family: var(--font-seasons);
-            font-size: 1.8rem;
-            font-weight: normal;
-            margin-bottom: 15px;
-        }
-
-        .timeline-item p {
-            font-size: 1.05rem;
-            line-height: 1.5;
-            color: rgba(255,255,255,0.85);
-            max-width: 800px;
-        }
-
-        /* --- View 5: Zig-zag Circles --- */
-        .view-5 {
+        .step-content {
             position: relative;
-            padding: 150px 50px;
-            height: 500px;
-        }
-
-        .zigzag-svg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
             z-index: 1;
+            padding-left: 20px;
+            padding-top: 40px;
+            background: rgba(255,255,255,0.4);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+        
+        .step-content:hover {
+            transform: translateY(-5px);
+            background: #ffffff;
         }
 
-        .circles-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+        .step-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .step-content p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text-grey);
+        }
+
+        /* --- View 5: Why Choose Us (Horizontal Rectangle) --- */
+        .why-us-wrapper {
+            background: rgba(255,255,255,0.6);
+            border-top: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
             display: flex;
-            justify-content: space-evenly;
             align-items: center;
-            z-index: 2;
         }
 
-        .big-circle {
-            background-color: var(--red-accent);
-            border-radius: 50%;
-            width: 220px;
-            height: 220px;
+        .why-us-content {
+            display: flex;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .why-us-intro {
+            min-width: 40vw;
+            padding: 0 5vw;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            color: #000;
+        }
+
+        .horizontal-track {
+            display: flex;
+            gap: 3rem;
+            padding-right: 10vw;
+        }
+
+        .why-card {
+            min-width: 400px;
+            height: 300px;
+            background: #ffffff;
+            border: 1px solid #cccccc;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 20px;
-            font-family: var(--font-canva);
-            font-weight: bold;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            padding: 3rem;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #000000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: border-color 0.4s ease, transform 0.4s ease;
         }
 
-        .circle-down { transform: translateY(80px); }
-        .circle-up { transform: translateY(-80px); }
+        .why-card:hover {
+            border-color: var(--red-accent);
+            transform: translateY(-10px);
+        }
 
-        /* --- View 6: Why Choose Us (Red Pills) --- */
-        .view-6 {
-            padding: 80px 50px;
+        /* --- View 6: CTA --- */
+        .cta-section {
+            padding: 12rem 5vw;
             text-align: center;
         }
 
-        .why-choose-heading {
-            font-family: var(--font-seasons);
-            font-size: 4rem;
-            font-weight: normal;
-            margin-bottom: 60px;
-        }
-
-        .pills-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            max-width: 900px;
-            margin: 0 auto 30px;
-        }
-
-        .red-pill {
-            background-color: var(--red-accent);
-            color: var(--text-white);
-            font-family: var(--font-canva);
-            font-weight: bold;
-            font-size: 1.1rem;
-            padding: 20px 30px;
-            border-radius: 50px;
-        }
-
-        .centered-pill {
-            max-width: 435px;
-            margin: 0 auto;
-        }
-
-        /* --- View 7: CTA (White Pills) --- */
-        .view-7 {
-            padding: 100px 50px;
-            text-align: center;
-        }
-
-        .cta-heading {
-            font-family: var(--font-seasons);
+        .cta-section h2 {
             font-size: 3.5rem;
-            font-weight: normal;
-            margin-bottom: 50px;
+            margin-bottom: 4rem;
         }
 
-        .cta-stack {
+        .cta-buttons {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 25px;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
         }
 
-        .white-btn-pill {
-            background-color: var(--text-white);
-            color: var(--box-bg);
-            font-family: var(--font-anton);
-            font-size: 1.8rem;
-            letter-spacing: 1px;
-            padding: 15px 40px;
+        .btn-cta {
+            background: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+            padding: 20px 45px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-decoration: none;
             border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            width: 300px;
-            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .btn-cta.red {
+            background: var(--red-accent);
+            border-color: var(--red-accent);
+            color: #ffffff;
+        }
+
+        .btn-cta.red:hover {
+            background: #b0151c;
+            border-color: #b0151c;
+        }
+
+        @media (max-width: 900px) {
+            h1.main-heading { font-size: 12vw; }
+            .hero-content-wrapper { flex-direction: column; text-align: center; gap: 3rem; }
+            .split-grid { width: 300px; height: 300px; }
+            .cycle-text { font-size: 2.2rem; }
+            .timeline-grid { grid-template-columns: 1fr; gap: 4rem; }
+            .why-us-intro { min-width: 100vw; text-align: center; font-size: 3rem; }
+            .why-card { min-width: 300px; font-size: 1.5rem; }
+            .cursor-dot, .gradient-blob { display: none; }
+            * { cursor: auto; }
+            .wavy-section { height: 50vh; } /* Less pin time on mobile */
         }
     </style>
 </head>
 <body>
 
+    <div class="gradient-blob" id="blob"></div>
+    <div class="cursor-dot" id="cursor"></div>
+
     <div id="navbar-container"></div>
 
-    <main class="content-wrapper">
-        <section class="view-1">
-            <h1 class="hero-title">
-                Ever wondered why some businesses <span class="archivo-bold">GROW</span> <span class="red-text">faster</span><br>
-                than <span class="seasons-bold">OTHERS</span> online?
-            </h1>
-            <p class="hero-text">
-                Your customers are already searching for services like yours every day. A professional website helps you build trust, attract more leads, showcase your brand, and convert visitors into paying customers. With the right website and digit
-            </p>
-            <p class="hero-text">
-                At Biz499, we create modern, high-converting websites that help your business stand out online. From stunning designs and smooth user experience to strategic layouts focused on leads and sales, we build websites that leave a lasting impression. Based in Surat and serving clients worldwide, we help brands turn visitors into loyal customers with powerful digital experiences.
-            </p>
-        </section>
+    <section class="hero hover-trigger">
+        <div class="title-mask">
+            <h1 class="main-heading" id="hero-title">WEBSITE <br>DEVELOPMENT</h1>
+        </div>
 
-        <section class="view-2">
-            <h2 class="for-you-heading">for YOU we CAN :</h2>
-            <div class="connected-boxes-wrapper">
-                <div class="connecting-line"></div>
-                <div class="red-box">Showcase<br>Your Offer</div>
-                <div class="red-box">Great UI<br>experience</div>
-                <div class="red-box">Mobile<br>Compatibility</div>
-                <div class="red-box">Global Reach<br>using SEO</div>
+        <div class="hero-content-wrapper">
+            <div class="hero-text">
+                <h2 class="hero-sub">Ever wondered why some businesses <strong class="red-accent">GROW faster</strong> than others online?</h2>
+                <p class="hero-desc">Your customers are already searching for services like yours every day. A professional website helps you build trust, attract more leads, showcase your brand, and convert visitors into paying customers.</p>
+                <p class="hero-desc">At Biz499, we create modern, high-converting websites that help your business stand out. From stunning designs to strategic layouts focused on sales, we build powerful digital experiences.</p>
             </div>
-        </section>
-
-        <section class="view-3">
-            <h2 class="partner-heading">A website partner that grows with your business</h2>
-            <p class="partner-text">
-                From <span class="red-highlight">idea to launch</span> and even ongoing <span class="red-highlight">maintenance !</span> Biz499 delivers complete website development solutions tailored for growth. With experience across hundreds of successful projects, <span class="red-highlight">we build fast</span>, modern, and <span class="red-highlight">user-friendly</span> websites designed to help your <span class="red-highlight">business scale</span> online.<br>
-                Our focus is simple: <span class="italic-focus">create powerful digital experiences that drive results and keep your brand ahead of the competition.</span>
-            </p>
-        </section>
-
-        <section class="view-4">
-            <h2 class="timeline-heading">How we will be proceeding with<br>your Step of Growth ?</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <h3>Website Planning & Strategy</h3>
-                    <p>Every successful website starts with a strong strategy. We understand your business, audience, goals, and user journey to create a website structure designed for maximum engagement and conversions.</p>
+            
+            <div class="hero-image">
+                <div class="split-grid">
+                    <div class="split-piece piece-1"></div>
+                    <div class="split-piece piece-2"></div>
+                    <div class="split-piece piece-3"></div>
+                    <div class="split-piece piece-4"></div>
                 </div>
-                <div class="timeline-item">
+            </div>
+        </div>
+    </section>
+
+    <section class="for-you-section hover-trigger">
+        <h2 class="typing-heading" id="typewriter"></h2>
+        
+        <div class="cycler-box">
+            <div class="cycle-text">SHOWCASE YOUR OFFER</div>
+            <div class="cycle-text">GREAT UI EXPERIENCE</div>
+            <div class="cycle-text">MOBILE COMPATIBILITY</div>
+            <div class="cycle-text">GLOBAL REACH USING SEO</div>
+        </div>
+    </section>
+
+    <section class="wavy-section hover-trigger">
+        <svg class="wavy-svg" viewBox="0 0 1000 200" preserveAspectRatio="none">
+            <path id="curve" d="M -200,100 C 250,250 750,-50 1200,100" fill="transparent" />
+            <text class="wavy-text">
+                <textPath id="text-path" href="#curve" startOffset="100%">
+                    BUILD WEBSITES THAT DRIVE GROWTH &nbsp;&nbsp;&nbsp; BUILD WEBSITES THAT DRIVE GROWTH
+                </textPath>
+            </text>
+        </svg>
+    </section>
+
+    <section class="timeline-section">
+        <div class="timeline-grid">
+            
+            <div class="step-block gs-fade hover-trigger">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Strategy & Planning</h3>
+                    <p>We understand your business, audience, and goals to create a structure designed for maximum engagement and conversions.</p>
+                </div>
+            </div>
+
+            <div class="step-block gs-fade hover-trigger">
+                <div class="step-number">02</div>
+                <div class="step-content">
                     <h3>Website Design</h3>
-                    <p>We create modern, visually appealing designs that not only look professional but also build trust and keep visitors engaged with your brand.</p>
+                    <p>We create modern, visually appealing designs that not only look professional but also build trust with your brand.</p>
                 </div>
-                <div class="timeline-item">
+            </div>
+
+            <div class="step-block gs-fade hover-trigger">
+                <div class="step-number">03</div>
+                <div class="step-content">
                     <h3>Content Development</h3>
                     <p>Clear, compelling, and conversion-focused content that communicates your value and encourages users to take action.</p>
                 </div>
-                <div class="timeline-item">
-                    <h3>Website Development & Testing</h3>
-                    <p>Our developers turn ideas into high-performing, responsive websites optimized for speed, user experience, and flawless functionality across all devices.</p>
+            </div>
+
+            <div class="step-block gs-fade hover-trigger">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Development & Testing</h3>
+                    <p>Our developers turn ideas into high-performing, responsive websites optimized for flawless functionality across all devices.</p>
                 </div>
-                <div class="timeline-item">
-                    <h3>Hosting & Domain Management</h3>
+            </div>
+
+            <div class="step-block gs-fade hover-trigger">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h3>Hosting & Domain</h3>
                     <p>Reliable hosting and smooth domain management to keep your website secure, fast, and accessible 24/7.</p>
                 </div>
-                <div class="timeline-item">
-                    <h3>Website Maintenance & Updates</h3>
-                    <p>We keep your website updated, secure, and running smoothly so your business stays ahead without any downtime or hassle.</p>
+            </div>
+
+            <div class="step-block gs-fade hover-trigger">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <h3>Maintenance</h3>
+                    <p>We keep your website updated, secure, and running smoothly so your business stays ahead without any downtime.</p>
                 </div>
             </div>
-        </section>
 
-        <section class="view-5">
-            <svg class="zigzag-svg">
-                <line x1="20%" y1="65%" x2="40%" y2="35%" stroke="white" stroke-width="2" stroke-dasharray="8,8" />
-                <line x1="40%" y1="35%" x2="60%" y2="65%" stroke="white" stroke-width="2" stroke-dasharray="8,8" />
-                <line x1="60%" y1="65%" x2="80%" y2="35%" stroke="white" stroke-width="2" stroke-dasharray="8,8" />
-            </svg>
-            <div class="circles-container">
-                <div class="big-circle circle-down">Mobile Responsive<br>Web Design</div>
-                <div class="big-circle circle-up">User Friendly<br>Navigation</div>
-                <div class="big-circle circle-down">Lightning Fast<br>Website</div>
-                <div class="big-circle circle-up">Rank Higher with<br>SEO Expert</div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="view-6">
-            <h2 class="why-choose-heading">Why Choose Us ?</h2>
-            <div class="pills-grid">
-                <div class="red-pill">Experience & Expertise</div>
-                <div class="red-pill">Development Across All Platforms</div>
-                <div class="red-pill">Your Complete Digital Partner</div>
-                <div class="red-pill">Customized Business Solutions</div>
+    <section class="why-us-wrapper hover-trigger">
+        <div class="why-us-content">
+            <h2 class="why-us-intro">WHY<br>CHOOSE<br>US?</h2>
+            
+            <div class="horizontal-track">
+                <div class="why-card">EXPERIENCE &<br>EXPERTISE</div>
+                <div class="why-card">DEVELOPMENT ACROSS<br>ALL PLATFORMS</div>
+                <div class="why-card">YOUR COMPLETE<br>DIGITAL PARTNER</div>
+                <div class="why-card">CUSTOMIZED<br>BUSINESS SOLUTIONS</div>
+                <div class="why-card" style="border-color:#e21e26; color:#e21e26;">AFFORDABLE &<br>RESULT-DRIVEN</div>
             </div>
-            <div class="red-pill centered-pill">Affordable & Result-Driven</div>
-        </section>
+        </div>
+    </section>
 
-        <section class="view-7">
-            <h2 class="cta-heading">Have a unique website concept?</h2>
-            <div class="cta-stack">
-                <button class="white-btn-pill">CALL US NOW !</button>
-                <button class="white-btn-pill">WHATSAPP</button>
-                <button class="white-btn-pill">SEND ENQUIRY</button>
-            </div>
-        </section>
-    </main>
+    <section class="cta-section">
+        <h2 class="hover-trigger">HAVE A UNIQUE CONCEPT?</h2>
+        <div class="cta-buttons">
+            <a href="#" class="btn-cta hover-trigger">REQUEST A PROPOSAL</a>
+            <a href="#" class="btn-cta red hover-trigger">SCHEDULE A DEMO</a>
+            <a href="#" class="btn-cta hover-trigger">START YOUR PROJECT</a>
+        </div>
+    </section>
 
     <script>
         fetch('navbar.html')
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-container').innerHTML = data;
-            })
-            .catch(error => console.error('Error loading the navbar:', error));
+            .then(res => res.ok ? res.text() : '')
+            .then(data => document.getElementById('navbar-container').innerHTML = data);
+
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // Cursor Logic
+        const blob = document.getElementById("blob");
+        const cursorDot = document.getElementById("cursor");
+
+        const xToBlob = gsap.quickTo(blob, "x", {duration: 0.8, ease: "power3"});
+        const yToBlob = gsap.quickTo(blob, "y", {duration: 0.8, ease: "power3"});
+        const xToDot = gsap.quickTo(cursorDot, "x", {duration: 0.1, ease: "power3"});
+        const yToDot = gsap.quickTo(cursorDot, "y", {duration: 0.1, ease: "power3"});
+
+        window.addEventListener("mousemove", (e) => {
+            xToBlob(e.clientX);
+            yToBlob(e.clientY);
+            xToDot(e.clientX);
+            yToDot(e.clientY);
+        });
+
+        document.querySelectorAll(".hover-trigger").forEach(el => {
+            el.addEventListener("mouseenter", () => blob.classList.add("hover-active"));
+            el.addEventListener("mouseleave", () => blob.classList.remove("hover-active"));
+        });
+
+        const geometricShapes = [
+            { borderRadius: "50%", rotation: 0 },         
+            { borderRadius: "0%", rotation: 45 },         
+            { borderRadius: "0%", rotation: 0 },          
+            { borderRadius: "15px", rotation: 0 }         
+        ];
+
+        let shapeIndex = 0;
+        function juggleGeometricShapes() {
+            shapeIndex = (shapeIndex + 1) % geometricShapes.length;
+            gsap.to(blob, {
+                ...geometricShapes[shapeIndex],
+                duration: 1.2, 
+                ease: "power2.inOut",
+                onComplete: juggleGeometricShapes
+            });
+        }
+        juggleGeometricShapes();
+
+        // One Line Hero Title
+        gsap.to("#hero-title", {
+            y: 0,
+            duration: 1.5,
+            ease: "power4.out",
+            delay: 0.2
+        });
+
+        // Typing Effect
+        gsap.to("#typewriter", {
+            text: "WE PROVIDE",
+            duration: 2,
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".for-you-section",
+                start: "top 70%"
+            }
+        });
+
+        // Fixed Text Cycler
+        const cycleTexts = gsap.utils.toArray('.cycle-text');
+        let currentCycle = 0;
+
+        function playTextCycle() {
+            const nextCycle = (currentCycle + 1) % cycleTexts.length;
+            
+            gsap.to(cycleTexts[currentCycle], { y: -40, opacity: 0, duration: 0.6, ease: "power2.in" });
+            
+            gsap.set(cycleTexts[nextCycle], { y: 40, opacity: 0 });
+            gsap.to(cycleTexts[nextCycle], { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", delay: 0.3 });
+            
+            currentCycle = nextCycle;
+        }
+
+        gsap.set(cycleTexts[0], { y: 0, opacity: 1 });
+        setInterval(playTextCycle, 2500);
+
+        // --- THE MAGIC PINNED WAVE SCROLL ---
+        // This pins the section and waits for the user to scroll through the animation
+        gsap.to("#text-path", {
+            attr: { startOffset: "-100%" }, // Move text all the way across
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".wavy-section",
+                pin: true,               // PIN THE SECTION!
+                start: "center center",  // Trigger when wave hits center of screen
+                end: "+=2000",           // Make user scroll 2000px to get through the text
+                scrub: 1
+            }
+        });
+
+        // Timeline Reveal
+        gsap.utils.toArray(".gs-fade").forEach(card => {
+            gsap.from(card, {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%"
+                }
+            });
+        });
+
+        // Horizontal Rectangle Scroll
+        const track = document.querySelector(".horizontal-track");
+        gsap.to(track, {
+            x: () => -(track.scrollWidth - window.innerWidth + document.querySelector('.why-us-intro').offsetWidth),
+            ease: "none",
+            scrollTrigger: {
+                trigger: ".why-us-wrapper",
+                pin: true,
+                scrub: 1,
+                end: () => "+=" + track.scrollWidth
+            }
+        });
     </script>
 </body>
 </html>
