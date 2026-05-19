@@ -6,7 +6,6 @@
     <title>Website Development - biz499</title>
 
     <link rel="stylesheet" href="navbar.css">
-
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -14,12 +13,17 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
 
     <style>
-        /* Base Reset & Light Spotlight Theme */
+        /* --- Consistent Tech-Agency Color Palette --- */
         :root {
-            --red-accent: #e21e26;
-            --text-dark: #111111;
-            --text-grey: #555555;
-            --number-grey: rgba(0, 0, 0, 0.04); /* Faint watermark for light theme */
+            --bg-dark: #030305;
+            --accent-primary: #3b82f6; /* Vibrant Blue */
+            --accent-secondary: #8b5cf6; /* Indigo/Purple */
+            --accent-tertiary: #06b6d4; /* Cyan */
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --number-watermark: rgba(255, 255, 255, 0.03);
         }
 
         * {
@@ -32,77 +36,125 @@
         }
         
         body {
-            /* Light source radial gradient from website-designing */
-            background: radial-gradient(circle at 50% 0%, #ffffff 0%, #ececec 45%, #d1d1d1 100%);
-            background-attachment: fixed;
-            color: var(--text-dark); 
+            background-color: var(--bg-dark);
+            color: var(--text-main); 
             overflow-x: hidden;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
         }
 
-        .red-accent { color: var(--red-accent); }
-
-        /* Typography */
         h1, h2, h3, h4 {
             font-weight: 900;
             letter-spacing: 0.5px;
             text-transform: uppercase;
         }
 
-        /* --- The Geometric Juggling Cursor (Light Theme Version) --- */
+        .accent-text { color: var(--accent-primary); }
+
+        /* --- Custom Juggling Cursor (Theme Synced) --- */
         .gradient-blob {
             position: fixed;
             top: 0; left: 0;
             width: 60px; height: 60px;
-            background: linear-gradient(135deg, rgba(0,0,0,0.1), rgba(0,0,0,0.05));
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
             border-radius: 50%;
             pointer-events: none;
             z-index: 9998; 
             transform: translate(-50%, -50%);
-            backdrop-filter: blur(4px); 
-            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(6px); 
+            border: 1px solid rgba(59, 130, 246, 0.4);
         }
 
         .gradient-blob.hover-active {
-            width: 150px; height: 150px;
+            width: 120px; height: 120px;
+            background: rgba(255,255,255,0.05);
             backdrop-filter: invert(100%) grayscale(100%); 
-            border: none;
+            border: 1px solid transparent;
         }
 
         .cursor-dot {
             position: fixed;
             top: 0; left: 0;
             width: 6px; height: 6px;
-            background: var(--text-dark); 
+            background: var(--text-main); 
             border-radius: 50%;
             pointer-events: none;
-            z-index: 9999;
+            z-index: 999999;
             transform: translate(-50%, -50%);
         }
 
-        /* --- View 1: Hero Section --- */
+        /* --- Floating CSS Background Elements --- */
+        .floating-bg-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* 1. Glowing Blurred Orbs */
+        .css-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+        }
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--accent-secondary); }
+        .orb-2 { bottom: 10%; right: -5%; width: 40vw; height: 40vw; background: var(--accent-primary); opacity: 0.2; }
+        .orb-3 { top: 40%; left: 40%; width: 30vw; height: 30vw; background: var(--accent-tertiary); opacity: 0.15; }
+
+        /* 2. Geometric Wireframes */
+        .css-wireframe {
+            position: absolute;
+            border: 1px solid var(--glass-border);
+        }
+        .wire-ring {
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            top: 15%; right: 10%;
+        }
+        .wire-square {
+            width: 150px; height: 150px;
+            bottom: 20%; left: 10%;
+            transform: rotate(45deg);
+        }
+        .wire-plus {
+            width: 40px; height: 40px;
+            top: 60%; right: 20%;
+        }
+        .wire-plus::before, .wire-plus::after {
+            content: ''; position: absolute; background: var(--glass-border);
+        }
+        .wire-plus::before { top: 50%; left: 0; width: 100%; height: 1px; transform: translateY(-50%); }
+        .wire-plus::after { left: 50%; top: 0; height: 100%; width: 1px; transform: translateX(-50%); }
+
+        /* --- View 1: Centered Hero Section --- */
         .hero {
-            padding: 160px 5vw 100px;
+            position: relative;
+            z-index: 2;
+            padding: 180px 5vw 100px;
             display: flex;
             flex-direction: column;
+            align-items: center; 
             gap: 4rem;
-           
         }
 
         .title-mask {
             overflow: hidden;
-            white-space: nowrap;
+            text-align: center;
+            width: 100%;
         }
 
         h1.main-heading {
-            font-size: 7vw;
+            font-size: 8vw;
             font-style: italic; 
             line-height: 1;
             margin: 0;
-            color: #000000;
+            color: var(--text-main);
             transform: translateY(100%); 
+            display: inline-block;
         }
 
         .hero-content-wrapper {
@@ -110,69 +162,73 @@
             align-items: center;
             justify-content: space-between;
             gap: 5rem;
+            width: 100%;
+            max-width: 1400px;
         }
 
-        .hero-text {
-            flex: 1;
-        }
+        .hero-text { flex: 1; }
 
         .hero-sub {
             font-size: 2.2rem;
             text-transform: none;
             font-weight: 500;
             line-height: 1.4;
-            color: #333333;
+            color: var(--text-main);
             margin-bottom: 2rem;
         }
 
         .hero-desc {
             font-size: 1.1rem;
             font-weight: 400;
-            color: var(--text-grey);
+            color: var(--text-muted);
             max-width: 600px;
             margin-bottom: 1rem;
         }
 
-        /* 4-Part Split Image */
         .hero-image {
             flex: 1;
             display: flex;
             justify-content: flex-end;
+            position: relative;
         }
 
+        /* Split Image */
         .split-grid {
-            width: 450px; 
-            height: 450px;
+            width: 450px; height: 450px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            grid-template-rows: 1fr 1fr;
+            grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
             gap: 0; 
             transition: gap 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            z-index: 2;
         }
 
-        .split-grid:hover { gap: 20px; }
+        .split-grid:hover { gap: 15px; }
 
         .split-piece {
-            background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80');
+            background-image: url('components/4split.png'); 
             background-size: 200% 200%;
             border-radius: 4px;
-            transition: border-radius 0.6s ease, filter 0.6s ease;
-            filter: grayscale(100%);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: border-radius 0.6s ease, filter 0.6s ease, box-shadow 0.6s ease;
+            /* Theme Consistent Image Filter (Blueish dark tint) */
+            filter: grayscale(100%) brightness(0.7) sepia(50%) hue-rotate(180deg);
         }
 
-        .split-grid:hover .split-piece {
-            border-radius: 20px;
-            filter: grayscale(0%);
+        .split-grid:hover .split-piece { 
+            border-radius: 20px; 
+            filter: grayscale(0%) brightness(1); 
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.2);
         }
-
+        
         .piece-1 { background-position: 0% 0%; }
         .piece-2 { background-position: 100% 0%; }
         .piece-3 { background-position: 0% 100%; }
         .piece-4 { background-position: 100% 100%; }
 
-        /* --- View 2: For You We Can --- */
+        /* --- View 2: For You We Can (Consistent Theme Cycler) --- */
         .for-you-section {
+            position: relative;
+            z-index: 2;
             padding: 8rem 0;
             display: flex;
             flex-direction: column;
@@ -184,7 +240,7 @@
         .typing-heading {
             font-size: 2.5rem;
             font-weight: 700;
-            color: var(--text-grey);
+            color: var(--text-muted);
             margin-bottom: 1rem;
             min-height: 3.5rem; 
         }
@@ -200,69 +256,80 @@
 
         .cycle-text {
             position: absolute;
-            font-size: 4rem;
+            font-size: 5rem;
             font-weight: 900;
             letter-spacing: 1px;
-            color: #000000;
             text-align: center;
             width: 100%;
             opacity: 0;
             transform: translateY(40px);
         }
 
-        /* --- View 3: Natural Wavy Text (PINNED SCROLL) --- */
+        /* --- View 3: Multi-Line Natural Wavy Text (PINNED SCROLL) --- */
         .wavy-section {
+            position: relative;
+            z-index: 2;
             width: 100%;
-            height: 100vh; /* Full screen height to pin properly */
+            height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden; 
+            background: var(--bg-dark);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
         }
 
         .wavy-svg {
             width: 100%;
-            min-width: 1200px; /* Ensure curve is big enough */
-            height: 300px;
+            min-width: 1500px;
+            height: 500px;
             overflow: visible;
         }
 
         .wavy-text {
-            font-size: 5rem;
+            font-size: 6rem;
             font-weight: 900;
-            fill: transparent;
-            /* Dark stroke for light theme */
-            stroke: #000000;
-            stroke-width: 2px;
             letter-spacing: 2px;
         }
 
-        /* --- View 4: Timeline --- */
+        /* Consistent Colors for Waves */
+        .wave-solid { fill: var(--text-main); }
+        .wave-outline { fill: transparent; stroke: var(--text-muted); stroke-width: 2px; }
+        .wave-accent { fill: transparent; stroke: var(--accent-primary); stroke-width: 2px; }
+
+        /* --- View 4: Consistent Glassmorphism Zig-Zag Timeline --- */
         .timeline-section {
+            position: relative;
+            z-index: 2;
             padding: 12rem 5vw;
             max-width: 1400px;
             margin: 0 auto;
+            overflow: hidden;
         }
 
-        .timeline-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem 4rem;
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
         }
 
         .step-block {
+            width: 55%; 
             position: relative;
             padding: 2rem 0;
         }
 
+        .step-block:nth-child(even) { align-self: flex-end; }
+
         .step-number {
-            font-size: 14rem;
+            font-size: 15rem;
             font-weight: 900;
-            color: var(--number-grey);
+            color: var(--number-watermark);
             line-height: 0.7;
             position: absolute;
-            top: -20px;
-            left: -10px;
+            top: -30px;
+            left: -20px;
             z-index: 0;
             user-select: none;
         }
@@ -270,87 +337,99 @@
         .step-content {
             position: relative;
             z-index: 1;
-            padding-left: 20px;
-            padding-top: 40px;
-            background: rgba(255,255,255,0.4);
-            border: 1px solid rgba(255,255,255,0.8);
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            transition: transform 0.3s ease, background 0.3s ease;
+            padding: 3rem;
+            border-radius: 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
         }
-        
+
         .step-content:hover {
             transform: translateY(-5px);
-            background: #ffffff;
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
         }
 
         .step-content h3 {
             font-size: 2.2rem;
             margin-bottom: 1rem;
-            color: var(--text-dark);
+            color: var(--text-main);
         }
 
         .step-content p {
             font-size: 1.1rem;
             font-weight: 400;
-            color: var(--text-grey);
+            color: var(--text-muted);
         }
 
-        /* --- View 5: Why Choose Us (Horizontal Rectangle) --- */
+        /* --- View 5: Rotating Circle of Cards --- */
         .why-us-wrapper {
-            background: rgba(255,255,255,0.6);
-            border-top: 1px solid rgba(0,0,0,0.05);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-        }
-
-        .why-us-content {
-            display: flex;
-            align-items: center;
+            position: relative;
+            z-index: 2;
+            background: var(--bg-dark);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
             height: 100vh;
-        }
-
-        .why-us-intro {
-            min-width: 40vw;
-            padding: 0 5vw;
-            font-size: 4.5rem;
-            line-height: 1.1;
-            color: #000;
-        }
-
-        .horizontal-track {
             display: flex;
-            gap: 3rem;
-            padding-right: 10vw;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .center-heading {
+            position: absolute;
+            font-size: 5rem;
+            text-align: center;
+            z-index: 10;
+            pointer-events: none;
+            line-height: 1.1;
+            /* Text glow for depth */
+            text-shadow: 0 0 40px rgba(0,0,0,0.8); 
+        }
+
+        .circle-container {
+            position: relative;
+            width: 700px; 
+            height: 700px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .why-card {
-            min-width: 400px;
-            height: 300px;
-            background: #ffffff;
-            border: 1px solid #cccccc;
+            position: absolute;
+            width: 320px;
+            height: 200px;
+            background: var(--bg-dark);
+            border: 1px solid var(--glass-border);
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 3rem;
-            font-size: 2rem;
+            padding: 2rem;
+            font-size: 1.3rem;
             font-weight: 800;
-            color: #000000;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-            transition: border-color 0.4s ease, transform 0.4s ease;
+            color: var(--text-main);
+            border-radius: 16px; 
+            /* Consistent top-border accents using the palette */
+            border-top: 4px solid var(--glass-border);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
-        .why-card:hover {
-            border-color: var(--red-accent);
-            transform: translateY(-10px);
-        }
+        .why-card:nth-child(1) { border-top-color: var(--accent-primary); }
+        .why-card:nth-child(2) { border-top-color: var(--accent-secondary); }
+        .why-card:nth-child(3) { border-top-color: var(--accent-tertiary); }
+        .why-card:nth-child(4) { border-top-color: var(--accent-primary); }
+        .why-card:nth-child(5) { border-top-color: var(--accent-secondary); }
 
-        /* --- View 6: CTA --- */
+        .why-card:hover { background: var(--glass-bg); }
+
+        /* --- View 6: CTA Buttons --- */
         .cta-section {
+            position: relative;
+            z-index: 2;
             padding: 12rem 5vw;
             text-align: center;
         }
@@ -368,48 +447,62 @@
         }
 
         .btn-cta {
-            background: #ffffff;
-            color: #000000;
-            border: 2px solid #000000;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
             padding: 20px 45px;
             font-size: 1.1rem;
             font-weight: 800;
             text-decoration: none;
             border-radius: 50px;
             transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
         }
 
         .btn-cta:hover {
-            background: #000000;
-            color: #ffffff;
+            background: var(--text-main);
+            color: var(--bg-dark);
         }
 
-        .btn-cta.red {
-            background: var(--red-accent);
-            border-color: var(--red-accent);
+        .btn-cta.accent {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
             color: #ffffff;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
         }
 
-        .btn-cta.red:hover {
-            background: #b0151c;
-            border-color: #b0151c;
+        .btn-cta.accent:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
         }
 
         @media (max-width: 900px) {
             h1.main-heading { font-size: 12vw; }
-            .hero-content-wrapper { flex-direction: column; text-align: center; gap: 3rem; }
+            .hero-content-wrapper { flex-direction: column; text-align: center; }
             .split-grid { width: 300px; height: 300px; }
             .cycle-text { font-size: 2.2rem; }
-            .timeline-grid { grid-template-columns: 1fr; gap: 4rem; }
-            .why-us-intro { min-width: 100vw; text-align: center; font-size: 3rem; }
-            .why-card { min-width: 300px; font-size: 1.5rem; }
+            .step-block { width: 100%; }
+            .wavy-section { height: 60vh; } 
+            .circle-container { width: 300px; height: 300px; }
+            .why-card { width: 200px; height: 120px; font-size: 1rem; }
+            .center-heading { font-size: 3rem; }
             .cursor-dot, .gradient-blob { display: none; }
             * { cursor: auto; }
-            .wavy-section { height: 50vh; } /* Less pin time on mobile */
         }
     </style>
 </head>
 <body>
+
+    <div class="floating-bg-container" id="bg-elements">
+        <div class="css-orb orb-1"></div>
+        <div class="css-orb orb-2"></div>
+        <div class="css-orb orb-3"></div>
+        
+        <div class="css-wireframe wire-ring gs-rotate"></div>
+        <div class="css-wireframe wire-square gs-rotate-reverse"></div>
+        <div class="css-wireframe wire-plus gs-parallax" data-speed="0.05"></div>
+        <div class="css-wireframe wire-plus gs-parallax" style="top: 20%; left: 20%;" data-speed="-0.03"></div>
+    </div>
 
     <div class="gradient-blob" id="blob"></div>
     <div class="cursor-dot" id="cursor"></div>
@@ -418,17 +511,17 @@
 
     <section class="hero hover-trigger">
         <div class="title-mask">
-            <h1 class="main-heading" id="hero-title">WEBSITE <br>DEVELOPMENT</h1>
+            <h1 class="main-heading" id="hero-title">WEBSITE DEVELOPMENT</h1>
         </div>
 
         <div class="hero-content-wrapper">
-            <div class="hero-text">
-                <h2 class="hero-sub">Ever wondered why some businesses <strong class="red-accent">GROW faster</strong> than others online?</h2>
+            <div class="hero-text gs-parallax" data-speed="0.02">
+                <h2 class="hero-sub">Ever wondered why some businesses <strong class="accent-text">GROW faster</strong> than others online?</h2>
                 <p class="hero-desc">Your customers are already searching for services like yours every day. A professional website helps you build trust, attract more leads, showcase your brand, and convert visitors into paying customers.</p>
                 <p class="hero-desc">At Biz499, we create modern, high-converting websites that help your business stand out. From stunning designs to strategic layouts focused on sales, we build powerful digital experiences.</p>
             </div>
             
-            <div class="hero-image">
+            <div class="hero-image gs-parallax" data-speed="-0.02">
                 <div class="split-grid">
                     <div class="split-piece piece-1"></div>
                     <div class="split-piece piece-2"></div>
@@ -451,10 +544,23 @@
     </section>
 
     <section class="wavy-section hover-trigger">
-        <svg class="wavy-svg" viewBox="0 0 1000 200" preserveAspectRatio="none">
-            <path id="curve" d="M -200,100 C 250,250 750,-50 1200,100" fill="transparent" />
-            <text class="wavy-text">
-                <textPath id="text-path" href="#curve" startOffset="100%">
+        <svg class="wavy-svg" viewBox="0 0 2000 400" preserveAspectRatio="xMidYMid slice">
+            <path id="curve1" d="M -1000,100 C -500,250 0,0 500,100 C 1000,250 1500,0 2000,100 C 2500,250 3000,0 3500,100" fill="transparent" />
+            <path id="curve2" d="M -1000,200 C -500,350 0,100 500,200 C 1000,350 1500,100 2000,200 C 2500,350 3000,100 3500,200" fill="transparent" />
+            <path id="curve3" d="M -1000,300 C -500,450 0,200 500,300 C 1000,450 1500,200 2000,300 C 2500,450 3000,200 3500,300" fill="transparent" />
+            
+            <text class="wavy-text wave-solid">
+                <textPath class="tp1" href="#curve1" startOffset="0%">
+                    BUILD WEBSITES THAT DRIVE GROWTH &nbsp;&nbsp;&nbsp; BUILD WEBSITES THAT DRIVE GROWTH
+                </textPath>
+            </text>
+            <text class="wavy-text wave-outline">
+                <textPath class="tp2" href="#curve2" startOffset="20%">
+                    BUILD WEBSITES THAT DRIVE GROWTH &nbsp;&nbsp;&nbsp; BUILD WEBSITES THAT DRIVE GROWTH
+                </textPath>
+            </text>
+            <text class="wavy-text wave-accent">
+                <textPath class="tp3" href="#curve3" startOffset="50%">
                     BUILD WEBSITES THAT DRIVE GROWTH &nbsp;&nbsp;&nbsp; BUILD WEBSITES THAT DRIVE GROWTH
                 </textPath>
             </text>
@@ -462,11 +568,11 @@
     </section>
 
     <section class="timeline-section">
-        <div class="timeline-grid">
+        <div class="timeline-container">
             
             <div class="step-block gs-fade hover-trigger">
                 <div class="step-number">01</div>
-                <div class="step-content">
+                <div class="step-content gs-float">
                     <h3>Strategy & Planning</h3>
                     <p>We understand your business, audience, and goals to create a structure designed for maximum engagement and conversions.</p>
                 </div>
@@ -474,7 +580,7 @@
 
             <div class="step-block gs-fade hover-trigger">
                 <div class="step-number">02</div>
-                <div class="step-content">
+                <div class="step-content gs-float-alt">
                     <h3>Website Design</h3>
                     <p>We create modern, visually appealing designs that not only look professional but also build trust with your brand.</p>
                 </div>
@@ -482,7 +588,7 @@
 
             <div class="step-block gs-fade hover-trigger">
                 <div class="step-number">03</div>
-                <div class="step-content">
+                <div class="step-content gs-float">
                     <h3>Content Development</h3>
                     <p>Clear, compelling, and conversion-focused content that communicates your value and encourages users to take action.</p>
                 </div>
@@ -490,7 +596,7 @@
 
             <div class="step-block gs-fade hover-trigger">
                 <div class="step-number">04</div>
-                <div class="step-content">
+                <div class="step-content gs-float-alt">
                     <h3>Development & Testing</h3>
                     <p>Our developers turn ideas into high-performing, responsive websites optimized for flawless functionality across all devices.</p>
                 </div>
@@ -498,7 +604,7 @@
 
             <div class="step-block gs-fade hover-trigger">
                 <div class="step-number">05</div>
-                <div class="step-content">
+                <div class="step-content gs-float">
                     <h3>Hosting & Domain</h3>
                     <p>Reliable hosting and smooth domain management to keep your website secure, fast, and accessible 24/7.</p>
                 </div>
@@ -506,7 +612,7 @@
 
             <div class="step-block gs-fade hover-trigger">
                 <div class="step-number">06</div>
-                <div class="step-content">
+                <div class="step-content gs-float-alt">
                     <h3>Maintenance</h3>
                     <p>We keep your website updated, secure, and running smoothly so your business stays ahead without any downtime.</p>
                 </div>
@@ -516,36 +622,47 @@
     </section>
 
     <section class="why-us-wrapper hover-trigger">
-        <div class="why-us-content">
-            <h2 class="why-us-intro">WHY<br>CHOOSE<br>US?</h2>
-            
-            <div class="horizontal-track">
-                <div class="why-card">EXPERIENCE &<br>EXPERTISE</div>
-                <div class="why-card">DEVELOPMENT ACROSS<br>ALL PLATFORMS</div>
-                <div class="why-card">YOUR COMPLETE<br>DIGITAL PARTNER</div>
-                <div class="why-card">CUSTOMIZED<br>BUSINESS SOLUTIONS</div>
-                <div class="why-card" style="border-color:#e21e26; color:#e21e26;">AFFORDABLE &<br>RESULT-DRIVEN</div>
-            </div>
+        <h2 class="center-heading">WHY<br>CHOOSE<br>US?</h2>
+        
+        <div class="circle-container">
+            <div class="why-card">EXPERIENCE &<br>EXPERTISE</div>
+            <div class="why-card">DEVELOPMENT ACROSS<br>ALL PLATFORMS</div>
+            <div class="why-card">YOUR COMPLETE<br>DIGITAL PARTNER</div>
+            <div class="why-card">CUSTOMIZED<br>BUSINESS SOLUTIONS</div>
+            <div class="why-card">AFFORDABLE &<br>RESULT-DRIVEN</div>
         </div>
     </section>
 
     <section class="cta-section">
         <h2 class="hover-trigger">HAVE A UNIQUE CONCEPT?</h2>
         <div class="cta-buttons">
-            <a href="#" class="btn-cta hover-trigger">REQUEST A PROPOSAL</a>
-            <a href="#" class="btn-cta red hover-trigger">SCHEDULE A DEMO</a>
-            <a href="#" class="btn-cta hover-trigger">START YOUR PROJECT</a>
+            <a href="tel:+91 79906-36954 " class="btn-cta hover-trigger">Call Now</a>
+            <a href="contact-us.html" class="btn-cta accent hover-trigger">Contact Us</a>
+            <a href="https://wa.me/+917990636954" class="btn-cta hover-trigger">Chat on Whatsapp</a>
         </div>
     </section>
 
     <script>
         fetch('navbar.html')
             .then(res => res.ok ? res.text() : '')
-            .then(data => document.getElementById('navbar-container').innerHTML = data);
+            .then(data => {
+             document.getElementById('navbar-container').innerHTML = data;
+             const navLinks = document.querySelectorAll('#navbar-container a');
+             const cursorTrail = document.getElementById("cursor-trail");
+
+            navLinks.forEach(link => {
+            link.addEventListener("mouseenter", () => cursorTrail.classList.add("hover-active"));
+            link.addEventListener("mouseleave", () => cursorTrail.classList.remove("hover-active"));
+            });
+
+            });
+
+          
+
 
         gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
-        // Cursor Logic
+        // 1. Cursor Logic
         const blob = document.getElementById("blob");
         const cursorDot = document.getElementById("cursor");
 
@@ -559,6 +676,20 @@
             yToBlob(e.clientY);
             xToDot(e.clientX);
             yToDot(e.clientY);
+
+            // Subtle Parallax for floating CSS elements based on mouse
+            const xOffset = (e.clientX / window.innerWidth - 0.5);
+            const yOffset = (e.clientY / window.innerHeight - 0.5);
+
+            document.querySelectorAll('.gs-parallax').forEach(el => {
+                const speed = el.getAttribute('data-speed');
+                gsap.to(el, {
+                    x: xOffset * 1000 * speed,
+                    y: yOffset * 1000 * speed,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
         });
 
         document.querySelectorAll(".hover-trigger").forEach(el => {
@@ -585,7 +716,11 @@
         }
         juggleGeometricShapes();
 
-        // One Line Hero Title
+        // CSS Floating Element continuous animations
+        gsap.to(".gs-rotate", { rotation: 360, duration: 20, ease: "none", repeat: -1 });
+        gsap.to(".gs-rotate-reverse", { rotation: -360, duration: 25, ease: "none", repeat: -1 });
+
+        // 2. Centered Hero Title Animation
         gsap.to("#hero-title", {
             y: 0,
             duration: 1.5,
@@ -593,75 +728,95 @@
             delay: 0.2
         });
 
-        // Typing Effect
+        // 3. Fast Typing Effect
         gsap.to("#typewriter", {
-            text: "WE PROVIDE",
-            duration: 2,
+            text: "WE PROVIDE :",
+            duration: 0.8, 
             ease: "none",
             scrollTrigger: {
                 trigger: ".for-you-section",
-                start: "top 70%"
+                start: "top 75%"
             }
         });
 
-        // Fixed Text Cycler
+        // 4. Consistent Theme Text Cycler
         const cycleTexts = gsap.utils.toArray('.cycle-text');
+        
+        // Consistent palette cycling for the text itself
+        const textColors = [
+            "var(--text-main)", 
+            "var(--accent-primary)", 
+            "var(--accent-tertiary)", 
+            "var(--accent-secondary)"
+        ];
+
         let currentCycle = 0;
 
         function playTextCycle() {
             const nextCycle = (currentCycle + 1) % cycleTexts.length;
+            const nextColorIndex = nextCycle % textColors.length;
             
             gsap.to(cycleTexts[currentCycle], { y: -40, opacity: 0, duration: 0.6, ease: "power2.in" });
             
-            gsap.set(cycleTexts[nextCycle], { y: 40, opacity: 0 });
+            gsap.set(cycleTexts[nextCycle], { y: 40, opacity: 0, color: textColors[nextColorIndex] });
             gsap.to(cycleTexts[nextCycle], { y: 0, opacity: 1, duration: 0.6, ease: "power2.out", delay: 0.3 });
             
             currentCycle = nextCycle;
         }
 
-        gsap.set(cycleTexts[0], { y: 0, opacity: 1 });
-        setInterval(playTextCycle, 2500);
+        gsap.set(cycleTexts[0], { y: 0, opacity: 1, color: textColors[0] });
+        setInterval(playTextCycle, 2000); 
 
-        // --- THE MAGIC PINNED WAVE SCROLL ---
-        // This pins the section and waits for the user to scroll through the animation
-        gsap.to("#text-path", {
-            attr: { startOffset: "-100%" }, // Move text all the way across
-            ease: "none",
+        // 5. Multi-line Wavy Pinned Scroll
+        const waveTimeline = gsap.timeline({
             scrollTrigger: {
                 trigger: ".wavy-section",
-                pin: true,               // PIN THE SECTION!
-                start: "center center",  // Trigger when wave hits center of screen
-                end: "+=2000",           // Make user scroll 2000px to get through the text
+                pin: true,
+                start: "center center",
+                end: "+=2500", 
                 scrub: 1
             }
         });
 
-        // Timeline Reveal
+        waveTimeline.to(".tp1", { attr: { startOffset: "-100%" }, duration: 1 }, 0);
+        waveTimeline.to(".tp2", { attr: { startOffset: "100%" }, duration: 1 }, 0); 
+        waveTimeline.to(".tp3", { attr: { startOffset: "-150%" }, duration: 1 }, 0); 
+
+        // 6. Zig Zag Floating Timeline Reveal
         gsap.utils.toArray(".gs-fade").forEach(card => {
             gsap.from(card, {
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: card,
-                    start: "top 85%"
-                }
+                y: 100, opacity: 0, duration: 1, ease: "power3.out",
+                scrollTrigger: { trigger: card, start: "top 80%" }
             });
         });
 
-        // Horizontal Rectangle Scroll
-        const track = document.querySelector(".horizontal-track");
-        gsap.to(track, {
-            x: () => -(track.scrollWidth - window.innerWidth + document.querySelector('.why-us-intro').offsetWidth),
-            ease: "none",
+        gsap.to(".gs-float", { y: "-=15", yoyo: true, repeat: -1, duration: 3, ease: "sine.inOut" });
+        gsap.to(".gs-float-alt", { y: "+=15", yoyo: true, repeat: -1, duration: 3.5, ease: "sine.inOut" });
+
+        // 7. Rotating Circle of Cards
+        const cards = document.querySelectorAll('.why-card');
+        const radius = window.innerWidth > 900 ? 350 : 150; 
+
+        cards.forEach((card, index) => {
+            const angle = (index / cards.length) * (Math.PI * 2);
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            
+            gsap.set(card, { x: x, y: y, xPercent: -50, yPercent: -50 });
+        });
+
+        const circleScroll = gsap.timeline({
             scrollTrigger: {
                 trigger: ".why-us-wrapper",
                 pin: true,
                 scrub: 1,
-                end: () => "+=" + track.scrollWidth
+                end: "+=2000" 
             }
         });
+
+        circleScroll.to(".circle-container", { rotation: 360, duration: 1, ease: "none" }, 0);
+        circleScroll.to(".why-card", { rotation: -360, duration: 1, ease: "none" }, 0);
+
     </script>
 </body>
 </html>
